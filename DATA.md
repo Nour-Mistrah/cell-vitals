@@ -40,3 +40,15 @@ cells_clean_v1.zip, made by src/clean.py: 124 cells, 99,072 cycles.
 | After reaching 80% health | 1,222 | Batch 2 was tested further than the others |
 
 18 cycles have no resistance value; they are kept. Temperature is not verified.
+
+
+## Samples (Google Drive: battery-work/processed)
+Made by src/samples.py from cells_clean_v1.zip.
+
+| File | Size | Content |
+| --- | --- | --- |
+| samples_v1.parquet | 337 KB | 9,846 rows, one per sample: cell, batch, cycle, health, resistance, window start and end, number of readings |
+| windows_v1.parquet | 27 MB | The readings of each sample, from full until 0.55 Ah |
+
+Every 10th cycle is kept. One sample was left out because its window was not complete.
+Not allowed as features: number of readings, window start and end, resistance (lab only).
