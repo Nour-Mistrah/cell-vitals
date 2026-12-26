@@ -152,7 +152,7 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 6. Write `requirements.txt` with numpy, pandas, pyarrow, scipy, h5py, matplotlib, scikit-learn and lightgbm.
 7. Open one Issue per task card.
 
-- [ ] **Done when:** the repo is on GitHub, all Issues exist, and the setup notebook runs from top to bottom in a new Colab session.
+- [x] **Done when:** the repo is on GitHub, all Issues exist, and the setup notebook runs from top to bottom in a new Colab session.
 
 **If stuck:** if an import fails in Colab, run `!pip install` for that package. No virtual environment is needed.
 
@@ -164,7 +164,7 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 2. Write `notes/paper.md`: the cells, how they were charged and discharged, how capacity and resistance were measured, the results.
 3. Write one paragraph on how your question differs. They predict total life from the first 100 cycles; you estimate health now.
 
-- [ ] **Done when:** you can explain cycle, capacity and the 80% limit without looking.
+- [x] **Done when:** you can explain cycle, capacity and the 80% limit without looking.
 
 #### T3: Get one batch and check the licence (2 h)
 
@@ -173,7 +173,7 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 3. Copy it to `battery-work/raw` only if Drive has room. Otherwise the link in `DATA.md` is enough.
 4. Open the loading notebooks on GitHub and list which cells the authors excluded.
 
-- [ ] **Done when:** one batch opens in Colab and the licence is written down.
+- [x] **Done when:** one batch opens in Colab and the licence is written down.
 
 **Watch out:** the authors’ modelling code needs an academic licence. Use their loading code as a guide and write your own models.
 
@@ -188,7 +188,7 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 3. Plot discharge voltage against charge used for cycle 10, the middle cycle and the last cycle, on one chart.
 4. Mark charge, rest and discharge on one cycle.
 
-- [ ] **Done when:** notebook 01 has the plots and a sentence explaining each.
+- [x] **Done when:** notebook 01 has the plots and a sentence explaining each.
 
 **If stuck:** these MATLAB files store references instead of values. Follow the authors’ `BuildPkl` notebook line by line for one cell.
 
@@ -202,7 +202,7 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 4. Log per cell: number of cycles, first and last capacity, missing values.
 5. After each batch, zip its Parquet files and copy the zip to `battery-work/interim`. Then start the next batch.
 
-- [ ] **Done when:** the log lists 124 cells, or explains each missing one.
+- [x] **Done when:** the log lists 124 cells, or explains each missing one.
 
 **If stuck:** if memory runs out, delete each cell’s data before loading the next. If the session ends, continue from the last batch saved in Drive.
 
@@ -217,7 +217,7 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 5. Do the same for temperature rise and resistance.
 6. Optional: group the health curves with K-means and describe each group.
 
-- [ ] **Done when:** notebook 02 ends with 5 findings and a list of feature ideas.
+- [x] **Done when:** notebook 02 ends with 5 findings and a list of feature ideas.
 
 #### T7: Cleaning (4 h)
 
