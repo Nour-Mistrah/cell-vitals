@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-27: T7 Cleaning (end of Phase 1)
+Done: 100,501 cycles cleaned to 99,072. No cell lost more than 5%.
+Decisions and why: cut at 80% health so the batches are comparable; keep cycles with missing resistance.
+What did not work: the temperature check only finds extreme values, not a loose sensor.
+Gate 1: passed. Any cell's health can be plotted over its life.
+Next: T8, target and window.
+
 ## 2026-12-27: T6 Explore
 Done: 124 health curves, life histogram, health bands and three signals.
 Decisions and why: cut all cells at 80%, because only batch 2 goes lower. Compare each cell with its own early cycles.
