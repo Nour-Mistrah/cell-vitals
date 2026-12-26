@@ -265,7 +265,7 @@ Work in order. Open a card’s GitHub Issue when you start it.
 3. Score both on validation, overall and by band.
 4. Save predictions in one format: cell, cycle, prediction, truth.
 
-- [ ] **Done when:** one command prints both scores into `notes/results.md`.
+- [x] **Done when:** one command prints both scores into `notes/results.md`.
 
 **Expect:** the naive score to look fine overall and bad below 90%. That is why the bands exist.
 
