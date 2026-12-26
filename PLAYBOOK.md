@@ -254,7 +254,7 @@ Work in order. Open a card’s GitHub Issue when you start it.
 3. Write `src/metrics.py`: MAE per cell, MAE by band, RMSE, R², and a confidence interval by resampling cells.
 4. Test the metrics on a tiny example you can check by hand.
 
-- [ ] **Done when:** no cell appears in two parts, and the hand check matches.
+- [x] **Done when:** no cell appears in two parts, and the hand check matches.
 
 #### T10: Baselines (6 h)
 
