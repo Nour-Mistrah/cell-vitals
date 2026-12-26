@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-12-27: T10 Baselines (end of Phase 2)
+Done: two simple guesses scored on the 25 validation cells. Results in notes/results.md.
+Decisions and why: the score to beat is age only, because it is better than the naive guess overall.
+What did not work: both guesses are bad on weak batteries, and age misses a cell that died after about 140 cycles.
+Numbers: MAE 3.51 naive, 2.75 age only. Below 90% health: 8.33 and 6.67.
+Gate 2: passed. Both baselines run with one command.
+Next: T11, build features.
+
 ## 2026-12-27: T9 Split and metrics
 Done: fixed split of 74 / 25 / 25 cells, and the scoring script.
 Decisions and why: split by cell, balanced by batch and life; error per cell first, so long-lived cells do not dominate.
