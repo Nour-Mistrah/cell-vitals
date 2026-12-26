@@ -18,3 +18,11 @@ Link: https://data.matr.io/1/api/v1/file/LINK_ID/download
 - Batch 3, noisy: b3c2, b3c23, b3c32, b3c37, b3c42, b3c43
 - Same cell continued in batch 2, to be joined: b1c0+b2c7, b1c1+b2c8, b1c2+b2c9, b1c3+b2c15, b1c4+b2c16
 - Left: 41 + 43 + 40 = 124 cells
+
+## Converted data (Google Drive: battery-work/interim)
+| File | Size | Content | Made by |
+| --- | --- | --- | --- |
+| cells.zip | 571 MB | 124 cells, 2 Parquet files each: _summary (one row per cycle) and _discharge (readings while discharging) | src/convert.py |
+
+Units: time in minutes, current in C-rate (1C = 1.1 A), charge_used and capacity in Ah.
+Total: 100,501 cycles. Shortest life b2c1 (170), longest b1c2 (2,236).
