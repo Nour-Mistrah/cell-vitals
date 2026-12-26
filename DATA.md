@@ -52,3 +52,15 @@ Made by src/samples.py from cells_clean_v1.zip.
 
 Every 10th cycle is kept. One sample was left out because its window was not complete.
 Not allowed as features: number of readings, window start and end, resistance (lab only).
+
+
+## Split (split.csv)
+Made by src/split.py with seed 42. Fixed: never made again.
+
+| Part | Cells | Samples | Below 90% health |
+| --- | --- | --- | --- |
+| Train | 74 | 5,750 | 16.8% |
+| Validation | 25 | 1,968 | 17.2% |
+| Test | 25 | 2,128 | 16.2% |
+
+The columns last_cycle and samples are only for checking the balance. Not allowed as features.
