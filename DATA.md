@@ -64,3 +64,15 @@ Made by src/split.py with seed 42. Fixed: never made again.
 | Test | 25 | 2,128 | 16.2% |
 
 The columns last_cycle and samples are only for checking the balance. Not allowed as features.
+
+
+## Features (Google Drive: battery-work/processed)
+features_v1.parquet, made by src/features.py: 9,846 rows, one per sample.
+
+| Group | Features |
+| --- | --- |
+| Voltage | v_01 to v_05 (voltage at 0.1 to 0.5 Ah), v_mean, v_slope, v_bend |
+| Temperature | t_start, t_end, t_rise. Not reliable: the rise goes from -6.7 to 6.9 °C |
+| Change | the same cell compared with its own cycle 10 (names start with d_) |
+| Age | cycle |
+| Lab only | lab_resistance, 1 value missing |
