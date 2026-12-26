@@ -28,3 +28,15 @@ Link: https://data.matr.io/1/api/v1/file/LINK_ID/download
 Units: time in minutes, current in C-rate (1C = 1.1 A), charge_used and capacity in Ah.
 Total: 100,501 cycles. Shortest record b2c1 (170 cycles), longest record b1c2 (2,236 cycles).
 Note: batch 2 was tested down to 75% health, batches 1 and 3 only to 80%.
+
+## Clean data (Google Drive: battery-work/interim)
+cells_clean_v1.zip, made by src/clean.py: 124 cells, 99,072 cycles.
+
+| Rule | Cycles removed | Why |
+| --- | --- | --- |
+| First cycle of each cell | 124 | Often a preparation cycle |
+| Health below 50% or above 110% | 4 | Impossible |
+| More than 1 point outside its neighbours | 79 | Test glitches, 57 of them in b1c0 |
+| After reaching 80% health | 1,222 | Batch 2 was tested further than the others |
+
+18 cycles have no resistance value; they are kept. Temperature is not verified.
