@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-26: T5 Convert all cells
+Done: 124 cells converted to Parquet, 571 MB in Drive.
+Decisions and why: keep only discharge readings, because the model sees only the discharge.
+What did not work: nothing.
+Numbers: 100,501 cycles in total, no missing values.
+Next: T6, explore.
+
 ## 2026-12-26: T4 Open one cell
 Done: plotted health, discharge voltage and one full cycle for b1c43.
 Decisions and why: time is in minutes and current in C-rate, checked against capacity.
