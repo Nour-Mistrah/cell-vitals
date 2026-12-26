@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-27: T11 Build features
+Done: 17 features for 9,846 samples, plus age and lab resistance in separate groups. Checked 3 cycles against their plots.
+Decisions and why: compare each cell with its own cycle 10, because batches start at different voltage levels.
+What did not work: temperature rise does not follow health when all batches are together.
+Numbers: link with health on training cells (Spearman): slope 0.84, age -0.77, voltage at 0.3 Ah 0.62, temperature rise 0.03.
+Next: T12, leak checks.
+
 ## 2026-12-27: T10 Baselines (end of Phase 2)
 Done: two simple guesses scored on the 25 validation cells. Results in notes/results.md.
 Decisions and why: the score to beat is age only, because it is better than the naive guess overall.
