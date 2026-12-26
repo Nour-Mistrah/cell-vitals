@@ -6,6 +6,12 @@ Decisions and why: time is in minutes and current in C-rate, checked against cap
 What did not work: nothing.
 Next: T5, convert all cells.
 
+## 2026-12-26: T3 Get one batch and check the licence
+Done: batch 1 opens in Colab (46 cells). Links, sizes and excluded cells are in DATA.md.
+Decisions and why: raw files stay in /content; only small converted files go to Drive.
+What did not work: nothing.
+Next: T4, open one cell.
+
 ## 2026-12-26: T2 Read the paper
 Done: notes in notes/paper.md (drafted with Claude).
 Decisions and why: split by cell; keep resistance as "lab only".
