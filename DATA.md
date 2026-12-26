@@ -1,9 +1,10 @@
 # Data log
 
 ## MIT/Stanford cells (Severson et al., 2019)
-Page: https://data.matr.io/1/projects/5c48dd2bc625d700019f3204
-Licence: CC BY 4.0. Commercial use is allowed with credit. Cite: Severson et al., Nature Energy 4, 383-391 (2019).
-Warning from the authors: temperature is not fully reliable, because the sensor sometimes lost contact.Raw files are not kept. They are downloaded into Colab when needed.
+- **Page:** https://data.matr.io/1/projects/5c48dd2bc625d700019f3204
+- **Licence:** CC BY 4.0. Commercial use is allowed with credit. Cite: Severson et al., Nature Energy 4, 383-391 (2019).
+- **Warning from the authors:** temperature is not fully reliable, because the sensor sometimes lost contact.
+- **Raw files** are not kept. They are downloaded into Colab when needed.
 
 | Batch | File date | Cells in file | Size | Link id |
 | --- | --- | --- | --- | --- |
@@ -25,4 +26,5 @@ Link: https://data.matr.io/1/api/v1/file/LINK_ID/download
 | cells.zip | 571 MB | 124 cells, 2 Parquet files each: _summary (one row per cycle) and _discharge (readings while discharging) | src/convert.py |
 
 Units: time in minutes, current in C-rate (1C = 1.1 A), charge_used and capacity in Ah.
-Total: 100,501 cycles. Shortest life b2c1 (170), longest b1c2 (2,236).
+Total: 100,501 cycles. Shortest record b2c1 (170 cycles), longest record b1c2 (2,236 cycles).
+Note: batch 2 was tested down to 75% health, batches 1 and 3 only to 80%.
