@@ -1,1 +1,20 @@
+# Data log
 
+## MIT/Stanford cells (Severson et al., 2019)
+Page: https://data.matr.io/1/projects/5c48dd2bc625d700019f3204
+Licence: (write what you found)
+Raw files are not kept. They are downloaded into Colab when needed.
+
+| Batch | File date | Cells in file | Size | Link id |
+| --- | --- | --- | --- | --- |
+| 1 | 2017-05-12 | 46 | 3.03 GB | 5c86c0b5fa2ede00015ddf66 |
+| 2 | 2017-06-30 | 48 | 2.01 GB | 5c86bf13fa2ede00015ddd82 |
+| 3 | 2018-04-12 | 46 | 3.24 GB | 5c86bd64fa2ede00015ddbb2 |
+
+Link: https://data.matr.io/1/api/v1/file/LINK_ID/download
+
+## Cells the authors excluded or joined
+- Batch 1, did not reach 80%: b1c8, b1c10, b1c12, b1c13, b1c22
+- Batch 3, noisy: b3c2, b3c23, b3c32, b3c37, b3c42, b3c43
+- Same cell continued in batch 2, to be joined: b1c0+b2c7, b1c1+b2c8, b1c2+b2c9, b1c3+b2c15, b1c4+b2c16
+- Left: 41 + 43 + 40 = 124 cells
