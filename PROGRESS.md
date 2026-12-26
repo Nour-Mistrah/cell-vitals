@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-27: T8 Target and window
+Done: 9,846 samples from 124 cells, saved in Drive.
+Decisions and why: the model sees only the first 0.55 Ah; every 10th cycle, because neighbours are almost copies.
+What did not work: 1 sample left out, its window was not complete.
+Numbers: 5,400 samples at 95% and above, 2,798 at 90 to 95%, 1,648 below 90%.
+Next: T9, split and metrics.
+
 ## 2026-12-27: T7 Cleaning (end of Phase 1)
 Done: 100,501 cycles cleaned to 99,072. No cell lost more than 5%.
 Decisions and why: cut at 80% health so the batches are comparable; keep cycles with missing resistance.
