@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-27: T6 Explore
+Done: 124 health curves, life histogram, health bands and three signals.
+Decisions and why: cut all cells at 80%, because only batch 2 goes lower. Compare each cell with its own early cycles.
+What did not work: temperature rise is a weak signal.
+Numbers: voltage vs health 0.78 / 0.93 / 0.83 (batches 1 / 2 / 3, Spearman).
+Next: T7, cleaning.
+
 ## 2026-12-26: T5 Convert all cells
 Done: 124 cells converted to Parquet, 571 MB in Drive.
 Decisions and why: keep only discharge readings, because the model sees only the discharge.
