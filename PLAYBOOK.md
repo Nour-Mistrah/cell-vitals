@@ -243,7 +243,7 @@ Work in order. Open a card’s GitHub Issue when you start it.
 3. Keep every 10th cycle. Neighbouring cycles are almost copies of each other.
 4. Save `samples.parquet`: cell, cycle, health, and where the window starts and ends.
 
-- [ ] **Done when:** the table has no missing health values and no window goes past 0.55 Ah.
+- [x] **Done when:** the table has no missing health values and no window goes past 0.55 Ah.
 
 #### T9: Split 60/20/20 and metrics (5 h)
 
