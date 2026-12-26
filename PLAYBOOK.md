@@ -228,7 +228,7 @@ Work in order. Open a card’s GitHub Issue when you start it.
 5. Drop the first cycle of each cell if it looks different.
 6. Print the counts before and after, and write the reason for each rule.
 
-- [ ] **Done when:** the share of removed cycles is reported per cell.
+- [x] **Done when:** the share of removed cycles is reported per cell.
 
 **If stuck:** if a cell loses more than 5% of its cycles, plot the removed ones before accepting the rule.
 
