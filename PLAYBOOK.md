@@ -283,7 +283,7 @@ Work in order. Open a card’s GitHub Issue when you start it.
 5. Keep measured resistance in a separate group called “lab only”. A home inverter doesn’t measure it this way.
 6. Check 3 cycles by hand against their plots.
 
-- [ ] **Done when:** `features_v1.parquet` has one row per sample and no unexplained missing values.
+- [x] **Done when:** `features_v1.parquet` has one row per sample and no unexplained missing values.
 
 #### T12: Leak checks (6 h)
 
