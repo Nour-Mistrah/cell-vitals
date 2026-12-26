@@ -1,5 +1,11 @@
 # Progress log
 
+## 2026-12-26: T4 Open one cell
+Done: plotted health, discharge voltage and one full cycle for b1c43.
+Decisions and why: time is in minutes and current in C-rate, checked against capacity.
+What did not work: nothing.
+Next: T5, convert all cells.
+
 ## 2026-12-26: T2 Read the paper
 Done: notes in notes/paper.md (drafted with Claude).
 Decisions and why: split by cell; keep resistance as "lab only".
