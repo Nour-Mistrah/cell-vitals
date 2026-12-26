@@ -72,6 +72,6 @@ Average error in predicted cycle life (Table 2):
 
 ## To check later
 
-- [ ] Look at Figure 1 (capacity curves) and Figure 2 (discharge curves) myself.
-- [ ] Data licence and file sizes (T3).
-- [ ] Which cells the authors excluded or joined (T3, T5).
+- [x] Look at Figure 1 (capacity curves) and Figure 2 (discharge curves) myself.
+- [x] Data licence and file sizes (T3).
+- [x] Which cells the authors excluded or joined (T3, T5).
