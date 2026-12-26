@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-27: T9 Split and metrics
+Done: fixed split of 74 / 25 / 25 cells, and the scoring script.
+Decisions and why: split by cell, balanced by batch and life; error per cell first, so long-lived cells do not dominate.
+What did not work: nothing. Limit: the shortest test cell lasted about 420 cycles, so very early failures are not tested.
+Numbers: the hand check matches on all 6 scores.
+Next: T10, baselines.
+
 ## 2026-12-27: T8 Target and window
 Done: 9,846 samples from 124 cells, saved in Drive.
 Decisions and why: the model sees only the first 0.55 Ah; every 10th cycle, because neighbours are almost copies.
