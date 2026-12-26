@@ -1,2 +1,44 @@
 # cell-vitals
+
 Estimating lithium battery health from part of a single discharge.
+
+## The problem
+A lithium battery slowly holds less charge. Its owner often notices late, when it already runs out too early. Measuring its health properly means a full discharge, which home batteries rarely do.
+
+## The idea
+An older battery shows a lower voltage at the same charge used. This project tests whether a model can estimate health (capacity now / original capacity) from only the first half of one discharge.
+
+## Status
+Work in progress. No model has been trained yet.
+
+- [x] Data collected and converted: 124 cells, 100,501 cycles
+- [x] First exploration
+- [ ] Cleaning
+- [ ] Baselines and features
+- [ ] Models and final test
+- [ ] Check on real home batteries
+- [ ] App and report
+
+**First finding:** voltage at 0.3 Ah follows health closely in all three test batches (Spearman correlation 0.78, 0.93 and 0.83).
+
+## Data
+MIT/Stanford fast-charging dataset, 124 LFP cells, CC BY 4.0. Severson et al., Nature Energy 4, 383-391 (2019).
+The data is not stored in this repo. See [DATA.md](DATA.md) for links and details.
+
+## Repo guide
+| Path | Content |
+| --- | --- |
+| [PLAYBOOK.md](PLAYBOOK.md) | The full plan, task by task |
+| [PROGRESS.md](PROGRESS.md) | What was done, and why |
+| [notebooks/](notebooks) | Exploration, run in Google Colab |
+| [src/](src) | Reusable scripts |
+| [notes/](notes) | Notes on the paper and results |
+
+## Tools
+Python, pandas, scikit-learn, LightGBM, Google Colab.
+
+## Limits
+The cells were tested in a lab with very fast charging and discharging. Results may not carry over to home batteries, which is why a later phase tests that. This is not a safety tool.
+
+## Author
+Nour Mistrah
