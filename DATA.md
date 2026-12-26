@@ -2,8 +2,8 @@
 
 ## MIT/Stanford cells (Severson et al., 2019)
 Page: https://data.matr.io/1/projects/5c48dd2bc625d700019f3204
-Licence: (write what you found)
-Raw files are not kept. They are downloaded into Colab when needed.
+Licence: CC BY 4.0. Commercial use is allowed with credit. Cite: Severson et al., Nature Energy 4, 383-391 (2019).
+Warning from the authors: temperature is not fully reliable, because the sensor sometimes lost contact.Raw files are not kept. They are downloaded into Colab when needed.
 
 | Batch | File date | Cells in file | Size | Link id |
 | --- | --- | --- | --- | --- |
