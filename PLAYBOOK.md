@@ -2,7 +2,7 @@
 
 Dec 26, 2026 · Nour Mistrah
 
-Version 0.3, a draft for lithium batteries. Tasks and dates will change; log each change in section 10.
+Version 0.4, a draft for lithium batteries. Tasks and dates will change; log each change in section 10.
 
 ## 1. One-page overview
 
@@ -28,9 +28,9 @@ Learn on the MIT/Stanford cells, then test the idea on the Aachen homes.
 | Life | 150 to 2,300 cycles, until 80% capacity | Up to 8 years of use |
 | The true answer | Capacity at every cycle | 60 capacity tests done on site |
 | Readings | Voltage, current, temperature, resistance | Voltage, current, power, temperature, every second |
-| Download | Large; check sizes on the page before starting | About 1 GB per system |
+| Download | 8.3 GB raw; 571 MB after conversion | About 1 GB per system |
 | Get it | [data.matr.io/1](https://data.matr.io/1/), loading code on [GitHub](https://github.com/rdbraatz/data-driven-prediction-of-battery-cycle-life-before-capacity-degradation) | Zenodo |
-| Licence | Confirm in T3 | CC BY 4.0 |
+| Licence | CC BY 4.0 | CC BY 4.0 |
 
 **Three limits to remember**
 
@@ -135,7 +135,7 @@ XGBoost is left out because it is close to LightGBM and you already compared the
 
 ## 7. Task cards
 
-Work in order. Each card becomes one GitHub Issue, one branch and one pull request.
+Work in order. Open a card’s GitHub Issue when you start it.
 
 ### Phase 0: Set up and read (Dec 28 to Jan 3, 8 h)
 
@@ -150,9 +150,9 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 4. Check your free Google Drive space, then create `battery-work` with the folders `raw`, `interim`, `processed` and `outputs`.
 5. Make a Colab notebook that mounts Drive and clones the repo. Save it to GitHub as `notebooks/00_setup.ipynb`.
 6. Write `requirements.txt` with numpy, pandas, pyarrow, scipy, h5py, matplotlib, scikit-learn and lightgbm.
-7. Open one Issue per task card.
+7. Open an Issue for the first task.
 
-- [x] **Done when:** the repo is on GitHub, all Issues exist, and the setup notebook runs from top to bottom in a new Colab session.
+- [x] **Done when:** the repo is on GitHub, the first Issue exists, and the setup notebook runs from top to bottom in a new Colab session.
 
 **If stuck:** if an import fails in Colab, run `!pip install` for that package. No virtual environment is needed.
 
@@ -221,9 +221,12 @@ Work in order. Each card becomes one GitHub Issue, one branch and one pull reque
 
 #### T7: Cleaning (4 h)
 
-1. Write `src/clean.py`: remove broken cycles, such as sudden capacity jumps, zero resistance or missing temperature.
-2. Drop the first cycle of each cell if it looks different.
-3. Print the counts before and after, and write the reason for each rule.
+1. Write `src/clean.py`: remove broken cycles, such as sudden capacity jumps, impossible capacity or zero resistance.
+2. Stop every cell when it reaches 80% health. Batch 2 was tested to 75%, the others only to 80%.
+3. Check the jump around cycle 250 in batch 2.
+4. Don’t trust temperature blindly: mark impossible values, because the sensor sometimes lost contact.
+5. Drop the first cycle of each cell if it looks different.
+6. Print the counts before and after, and write the reason for each rule.
 
 - [ ] **Done when:** the share of removed cycles is reported per cell.
 
@@ -518,8 +521,11 @@ Colab: /content
   working copies only, lost when the session ends
 ```
 
-- One card = one Issue = one branch (`t09-split`) = one pull request, with “Closes #9”.
-- No teammate reviews this one, so read your own pull request the next day before merging.
+- Work directly on `main`, with small commits and clear messages. “Fix voltage units in clean.py” is useful later; “update” is not.
+- Open one Issue when a task starts. Put `closes #N` in its last commit to close it.
+- Use a branch only for a risky change to code that already works, such as rewriting the features script.
+- Add a short entry to `PROGRESS.md` after every task.
+- On the laptop: pull before you start, push when you finish.
 - Reusable code goes in `src/`; notebooks are for exploring.
 - Never commit data, models or keys. Version file names: `features_v1.parquet`.
 
@@ -550,10 +556,10 @@ WORK = '/content/drive/MyDrive/battery-work'
 
 **Version history**
 
+- 0.4 (Dec 27, 2026): T1 to T6 done. Work on `main` without pull requests. Licence confirmed. T7 now cuts all cells at 80%.
 - 0.3 (Dec 26, 2026): repo named `cell-vitals`; work moved to Google Colab and Drive.
-
-* 0.2 (Dec 26, 2026): changed to lithium because the seller sells only lithium. New main dataset, 60/20/20 split, more models, real-home phase, end date moved from May 16 to June 6.
-* 0.1 (Dec 26, 2026): first draft, on lead-acid data.
+- 0.2 (Dec 26, 2026): changed to lithium because the seller sells only lithium. New main dataset, 60/20/20 split, more models, real-home phase, end date moved from May 16 to June 6.
+- 0.1 (Dec 26, 2026): first draft, on lead-acid data.
 
 ## 11. Words you need
 
