@@ -312,7 +312,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 2. Decision tree: depth 3 to 8. Draw the smallest good one.
 3. SVR: a small grid of C and gamma.
 
-- [ ] **Done when:** three scores are recorded and the tree is drawn.
+- [x] **Done when:** three scores are recorded and the tree is drawn.
 
 **If stuck:** if SVR is slow, train it on every 30th cycle.
 

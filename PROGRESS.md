@@ -1,5 +1,14 @@
 # Progress log
 
+## 2026-12-27: T14 KNN, decision tree and SVM
+Done: three models scored on validation, and the tree drawn in notes/tree.png. Results in notes/results.md.
+Decisions and why: SVM (C 10, gamma 0.01) leads for now. Tree of depth 6, the smallest one within 0.05 of the best.
+What did not work: the lead of SVM is not certain, its 95% range overlaps with ridge.
+Numbers (validation MAE): SVM 0.68, KNN 0.82, tree 0.82, ridge 0.87. Below 90% health: SVM 0.89.
+Overfitting check (SVM): 0.51 on the training cells, 0.68 on new cells. The gap is small.
+Features (SVM, training folds): voltage 1.00, voltage + age 0.72, all 18 features 0.64.
+Next: T15, random forest and LightGBM.
+
 ## 2026-12-27: T13 Linear models
 Done: linear, ridge, lasso and elastic net, with and without lab resistance. Results in notes/results.md.
 Decisions and why: leave lab resistance out, because it adds nothing and homes cannot measure it.
