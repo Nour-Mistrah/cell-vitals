@@ -14,7 +14,7 @@ Work in progress. No model has been trained yet.
 - [x] Data collected and converted: 124 cells, 100,501 cycles
 - [x] First exploration
 - [x] Cleaning
-- [ ] Baselines and features
+- [x] Baselines and features
 - [ ] Models and final test
 - [ ] Check on real home batteries
 - [ ] App and report
