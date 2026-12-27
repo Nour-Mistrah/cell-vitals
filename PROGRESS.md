@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-27: T13 Linear models
+Done: linear, ridge, lasso and elastic net, with and without lab resistance. Results in notes/results.md.
+Decisions and why: leave lab resistance out, because it adds nothing and homes cannot measure it.
+What did not work: change from cycle 10 and temperature did not lower the error.
+Numbers (validation MAE): ridge 0.87, lasso 0.90, elastic net 0.93, age only 2.75. Below 90% health: ridge 1.36, age only 6.67.
+Next: T14, KNN, decision tree and SVM.
+
 ## 2026-12-27: T12 Leak checks (end of Phase 3)
 Done: four leak checks, all passed. Results in notes/results.md.
 Decisions and why: keep all feature groups, because no feature is suspicious. Lab resistance stays apart.
