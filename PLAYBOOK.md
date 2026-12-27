@@ -369,7 +369,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 2. Plot the 5 test cells with the largest errors.
 3. Try shorter windows, 0.2 and 0.4 Ah, with cross-validation on the 99 cells. How little can the model see and still work?
 
-- [ ] **Done when:** `notes/errors.md` explains 5 cells in plain words.
+- [x] **Done when:** `notes/errors.md` explains 5 cells in plain words.
 
 #### T21: Cycles left until 80% (7 h)
 
