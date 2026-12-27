@@ -9,7 +9,7 @@ A lithium battery slowly holds less charge. Its owner often notices late, when i
 An older battery shows a lower voltage at the same charge used. This project tests whether a model can estimate health (capacity now / original capacity) from only the first half of one discharge.
 
 ## Status
-Work in progress. Best models so far (LightGBM, random forest and SVM, very close): 0.6 to 0.7 points average error on validation cells, against 2.75 for a guess from age alone.
+Work in progress. Final model chosen (SVM): 0.68 points average error on validation cells, against 2.75 for a guess from age alone. The test cells are not opened yet.
 
 - [x] Data collected and converted: 124 cells, 100,501 cycles
 - [x] First exploration
