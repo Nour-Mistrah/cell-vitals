@@ -231,3 +231,46 @@ All sizes tried (training folds):
 | cnn_age | size 64 | 0.79 |
 
 cnn sees only the curves. cnn_age also sees the number of cycles. mlp sees all 18 features.
+
+## Weak or OK
+
+Weak = health below 90%. Validation: 339 weak samples of 1968, from 25 cells.
+
+| Model | Weak found | Weak missed | False alarms | OK said OK | Share of weak found | Share of alarms that are right |
+| --- | --- | --- | --- | --- | --- | --- |
+| age_only | 112 | 227 | 114 | 1515 | 33% | 50% |
+| naive_bayes | 282 | 57 | 109 | 1520 | 83% | 72% |
+| logistic_regression | 312 | 27 | 24 | 1605 | 92% | 93% |
+| lightgbm | 309 | 30 | 18 | 1611 | 91% | 94% |
+
+Logistic regression strength C 10, chosen in the training folds.
+
+How many mistakes are border cases (true health 89 to 91%):
+
+| Model | Mistakes | Within 1 point of the limit |
+| --- | --- | --- |
+| age_only | 341 | 50 |
+| naive_bayes | 166 | 47 |
+| logistic_regression | 51 | 33 |
+| lightgbm | 48 | 34 |
+
+The tables are drawn in notes/weak_or_ok.png.
+
+All number models with the 90% limit (from the saved predictions):
+
+| Model | Weak found | Weak missed | False alarms | All mistakes |
+| --- | --- | --- | --- | --- |
+| svr | 319 | 20 | 19 | 39 |
+| knn | 311 | 28 | 17 | 45 |
+| lightgbm | 309 | 30 | 18 | 48 |
+| cnn_age | 311 | 28 | 21 | 49 |
+| mlp | 313 | 26 | 23 | 49 |
+| elastic_net | 310 | 29 | 23 | 52 |
+| lasso | 308 | 31 | 23 | 54 |
+| random_forest | 300 | 39 | 16 | 55 |
+| ridge | 308 | 31 | 29 | 60 |
+| linear | 310 | 29 | 32 | 61 |
+| tree | 299 | 40 | 35 | 75 |
+| cnn | 281 | 58 | 29 | 87 |
+| naive | 0 | 339 | 0 | 339 |
+| age_only | 112 | 227 | 114 | 341 |
