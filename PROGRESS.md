@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-12-28: T21 Cycles left until 80% (end of Phase 5)
+Done: four methods compared at two moments, 95% and 90% health, with lab health and with estimated health.
+Decisions and why: random forest, because it has the lowest error in the folds at both moments.
+What did not work: the straight line promises far too many cycles, because batteries fade faster near the end.
+Numbers (test, estimated health): at 90%, random forest is off by 29 cycles (typical error 8%), straight line by 108 (85%). At 95%: 88 (19%) and 985 (273%).
+Gate 5: passed. The test score was computed once and written down.
+Next: T22, open one real home battery system.
+
 ## 2026-12-28: T20 Reasons and mistakes
 Done: SHAP, the 5 worst test cells explained in notes/errors.md, and shorter windows.
 Decisions and why: the final model stays as it is. For real homes, leave temperature out, because sensors are not reliable.
