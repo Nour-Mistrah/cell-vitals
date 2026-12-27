@@ -343,7 +343,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 3. Also turn your best number model into yes/no by applying the 90% limit.
 4. Compare weak cycles found and false alarms.
 
-- [ ] **Done when:** the three confusion matrices are side by side.
+- [x] **Done when:** the three confusion matrices are side by side.
 
 #### T18: Compare and choose (2 h)
 

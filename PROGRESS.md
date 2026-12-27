@@ -1,5 +1,14 @@
 # Progress log
 
+## 2026-12-27: T17 Weak or OK
+Done: Naive Bayes, logistic regression, and LightGBM with the 90% limit, compared with age only. Results in notes/results.md, picture in notes/weak_or_ok.png.
+Decisions and why: use a number model with the 90% limit, because it is as good as logistic regression and also gives the health in %. Which one is decided in T18.
+What did not work: Naive Bayes, it has 109 false alarms. A likely reason is that it treats the features as independent, and the voltage points are almost copies.
+Numbers (validation, 339 weak samples): LightGBM finds 309 with 18 false alarms, logistic regression 312 with 24, age only 112 with 114.
+All number models with the 90% limit: SVM makes the fewest mistakes, 39 (319 found, 19 false alarms). KNN 45, LightGBM 48, random forest 55.
+Border cases: 34 of the 48 LightGBM mistakes are batteries at 89 to 91% health.
+Next: T18, compare and choose.
+
 ## 2026-12-27: T16 Small neural networks
 Done: MLP on the features, CNN on the curves, and CNN with age. Each trained with 5 seeds. Results in notes/results.md.
 Decisions and why: no neural network goes forward, because none beats the simpler models.
