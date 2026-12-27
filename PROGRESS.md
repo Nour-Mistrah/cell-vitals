@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-12-27: T18 Compare and choose (end of Phase 4)
+Done: 13 models in one table. Final choice written in notes/results.md before opening the test cells.
+Decisions and why: SVM, because its error is tied with the lowest and it makes the fewest mistakes on weak batteries.
+What did not work: the rule "simplest model within 0.2 points" would choose the decision tree, which is really worse. We did not follow it, and the reason is written down.
+Numbers (validation): SVM 0.68 with 39 weak or OK mistakes, LightGBM 0.63 with 48, tree 0.82 with 75.
+Gate 4: passed. SVM is 75% below the age only error, and the goal was 30%.
+Next: T19, open the test set once.
+
 ## 2026-12-27: T17 Weak or OK
 Done: Naive Bayes, logistic regression, and LightGBM with the 90% limit, compared with age only. Results in notes/results.md, picture in notes/weak_or_ok.png.
 Decisions and why: use a number model with the 90% limit, because it is as good as logistic regression and also gives the health in %. Which one is decided in T18.
