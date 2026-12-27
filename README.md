@@ -35,7 +35,7 @@ The data is not stored in this repo. See [DATA.md](DATA.md) for links and detail
 | [notes/](notes) | Notes on the paper and results |
 
 ## Tools
-Python, pandas, scikit-learn, LightGBM, Google Colab.
+Python, pandas, scikit-learn, LightGBM, PyTorch, Google Colab.
 
 ## Limits
 The cells were tested in a lab with very fast charging and discharging. Results may not carry over to home batteries, which is why a later phase tests that. This is not a safety tool.
