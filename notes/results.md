@@ -143,3 +143,52 @@ Which features are needed (training folds, MAE):
 | svr | 1.00 | 0.72 | 0.64 |
 
 The first levels of the tree are drawn in notes/tree.png.
+
+## Random forest and LightGBM
+
+Settings chosen in 5 folds of the training cells. Scores are on the 25 validation cells.
+
+| Model | Setting | MAE | 95% range | 95 and above | 90 to 95 | below 90 | RMSE | R2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| random_forest | smallest leaf 1 | 0.68 | 0.51 to 0.87 | 0.58 | 0.64 | 0.92 | 0.85 | 0.96 |
+| lightgbm | 7 leaves, smallest leaf 20, features 1.0, 600 trees | 0.63 | 0.49 to 0.79 | 0.55 | 0.63 | 0.84 | 0.75 | 0.97 |
+
+The same models with 5 seeds (validation):
+
+| Model | Average MAE | Lowest | Highest |
+| --- | --- | --- | --- |
+| random_forest | 0.67 | 0.67 | 0.68 |
+| lightgbm | 0.63 | 0.63 | 0.63 |
+
+Overfitting check:
+
+| Model | Cells it learned from | New cells |
+| --- | --- | --- |
+| random_forest | 0.14 | 0.68 |
+| lightgbm | 0.37 | 0.63 |
+
+All settings tried (training folds):
+
+| Model | Setting | MAE |
+| --- | --- | --- |
+| random_forest | smallest leaf 1 | 0.65 |
+| random_forest | smallest leaf 10 | 0.66 |
+| lightgbm | 7 leaves, smallest leaf 20, features 0.5, 499 trees | 0.70 |
+| lightgbm | 7 leaves, smallest leaf 20, features 1.0, 600 trees | 0.67 |
+| lightgbm | 7 leaves, smallest leaf 100, features 0.5, 435 trees | 0.72 |
+| lightgbm | 7 leaves, smallest leaf 100, features 1.0, 234 trees | 0.70 |
+| lightgbm | 15 leaves, smallest leaf 20, features 0.5, 465 trees | 0.71 |
+| lightgbm | 15 leaves, smallest leaf 20, features 1.0, 174 trees | 0.68 |
+| lightgbm | 15 leaves, smallest leaf 100, features 0.5, 436 trees | 0.74 |
+| lightgbm | 15 leaves, smallest leaf 100, features 1.0, 308 trees | 0.71 |
+| lightgbm | 31 leaves, smallest leaf 20, features 0.5, 566 trees | 0.73 |
+| lightgbm | 31 leaves, smallest leaf 20, features 1.0, 165 trees | 0.68 |
+| lightgbm | 31 leaves, smallest leaf 100, features 0.5, 483 trees | 0.74 |
+| lightgbm | 31 leaves, smallest leaf 100, features 1.0, 333 trees | 0.72 |
+
+Which features are needed (training folds, MAE):
+
+| Model | voltage | voltage + age | all 18 |
+| --- | --- | --- | --- |
+| random_forest | 1.10 | 0.71 | 0.65 |
+| lightgbm | 1.04 | 0.74 | 0.67 |
