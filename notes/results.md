@@ -305,3 +305,30 @@ If its range includes 0, the difference may be only luck.
 - Its error is tied with LightGBM, the lowest: 0.68 against 0.63, and the difference may be only luck.
 - It had the lowest error in the training folds (0.64) and makes the fewest weak or OK mistakes (39).
 - The rule in the playbook was to take the simplest model within 0.2 points, which would be the decision tree. We did not follow it, because the cell by cell comparison shows that the tree is really worse (by 0.10 to 0.28) and it makes 75 weak or OK mistakes.
+
+
+## Final test
+
+The model learned from 99 cells. Scores are on the 25 test cells, opened once.
+
+| Model | Setting | MAE | 95% range | 95 and above | 90 to 95 | below 90 | RMSE | R2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| naive | average health | 3.37 | 3.21 to 3.53 | 2.90 | 1.22 | 8.37 | 4.30 | -0.00 |
+| age_only | straight line | 2.27 | 2.03 to 2.54 | 1.25 | 1.78 | 6.49 | 3.38 | 0.38 |
+| svr | C 10, gamma 0.01 | 0.57 | 0.44 to 0.72 | 0.47 | 0.73 | 0.72 | 0.75 | 0.97 |
+
+Weak or OK (health below 90%), 345 weak samples of 2128:
+
+| Model | Weak found | Weak missed | False alarms |
+| --- | --- | --- | --- |
+| naive | 0 | 345 | 0 |
+| age_only | 116 | 229 | 138 |
+| svr | 330 | 15 | 25 |
+
+SVM is better than age only on 25 of 25 cells.
+Best cell: b3c10, 0.16. Middle cell: 0.44. Worst cell: b2c24, 1.76.
+
+Notes:
+- No model was trained or tuned on the test cells. All 124 cells were looked at in T6, before the split, and b1c43, used in the example charts, is a test cell.
+- No test cell died very early (the shortest lasted about 420 cycles), so early failures are not tested.
+- These are lab cells of one type, all discharged at the same rate.
