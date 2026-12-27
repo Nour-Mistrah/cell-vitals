@@ -380,7 +380,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 3. Baseline: continue the recent fall as a straight line to 80%.
 4. Compare with elastic net and random forest, on the same split.
 
-- [ ] **Done when:** the error in cycles is reported beside the straight-line baseline.
+- [x] **Done when:** the error in cycles is reported beside the straight-line baseline.
 
 **If stuck:** the fall usually speeds up near the end, so the straight line guesses too late. That finding is worth reporting. The original authors reached 9.1% test error on total life, a different and well-tuned task.
 
