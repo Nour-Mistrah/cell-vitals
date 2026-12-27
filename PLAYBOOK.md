@@ -292,7 +292,7 @@ Work in order. Open a card’s GitHub Issue when you start it.
 3. Delete all readings after 0.55 Ah and rebuild 5 cells. The features must not change.
 4. Check that no forbidden column from section 5 is in the table.
 
-- [ ] **Done when:** all four checks pass and are written in `notes/results.md`.
+- [x] **Done when:** all four checks pass and are written in `notes/results.md`.
 
 ### Phase 4: Models (Feb 22 to Mar 21, 32 h)
 
