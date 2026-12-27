@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-12-27: T12 Leak checks (end of Phase 3)
+Done: four leak checks, all passed. Results in notes/results.md.
+Decisions and why: keep all feature groups, because no feature is suspicious. Lab resistance stays apart.
+What did not work: temperature alone is no better than the naive guess.
+Numbers (training cells, 5 folds): slope alone 1.40, all features 0.71, shuffled health 3.54, naive 3.49.
+Gate 3: passed. The feature table passes the leak checks.
+Next: T13, linear models.
+
 ## 2026-12-27: T11 Build features
 Done: 17 features for 9,846 samples, plus age and lab resistance in separate groups. Checked 3 cycles against their plots.
 Decisions and why: compare each cell with its own cycle 10, because batches start at different voltage levels.
