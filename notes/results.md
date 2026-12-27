@@ -192,3 +192,42 @@ Which features are needed (training folds, MAE):
 | --- | --- | --- | --- |
 | random_forest | 1.10 | 0.71 | 0.65 |
 | lightgbm | 1.04 | 0.74 | 0.67 |
+
+## Small neural networks
+
+Sizes chosen in 5 folds of the training cells. Scores are on the 25 validation cells.
+
+| Model | Setting | MAE | 95% range | 95 and above | 90 to 95 | below 90 | RMSE | R2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mlp | size 64 | 0.81 | 0.60 to 1.05 | 0.63 | 0.79 | 1.10 | 0.95 | 0.95 |
+| cnn | size 16 | 1.03 | 0.79 to 1.29 | 0.78 | 1.18 | 1.54 | 1.52 | 0.88 |
+| cnn_age | size 16 | 0.74 | 0.55 to 0.94 | 0.59 | 0.69 | 1.04 | 0.93 | 0.96 |
+
+The same models with 5 seeds (validation):
+
+| Model | Average MAE | Lowest | Highest |
+| --- | --- | --- | --- |
+| mlp | 0.71 | 0.65 | 0.81 |
+| cnn | 0.98 | 0.95 | 1.03 |
+| cnn_age | 0.77 | 0.74 | 0.78 |
+
+Overfitting check:
+
+| Model | Cells it learned from | New cells |
+| --- | --- | --- |
+| mlp | 0.57 | 0.81 |
+| cnn | 0.77 | 1.03 |
+| cnn_age | 0.62 | 0.74 |
+
+All sizes tried (training folds):
+
+| Model | Setting | MAE |
+| --- | --- | --- |
+| mlp | size 16 | 0.75 |
+| mlp | size 64 | 0.72 |
+| cnn | size 16 | 1.03 |
+| cnn | size 64 | 1.06 |
+| cnn_age | size 16 | 0.79 |
+| cnn_age | size 64 | 0.79 |
+
+cnn sees only the curves. cnn_age also sees the number of cycles. mlp sees all 18 features.
