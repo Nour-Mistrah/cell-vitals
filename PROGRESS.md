@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-12-27: T19 Final test
+Done: the SVM chosen in T18 learned from 99 cells and was scored on the 25 test cells, once.
+Decisions and why: nothing is changed after this score. The model is saved in Drive as final_model.joblib.
+What did not work: b2c24 is the worst cell, 1.76 points off on average. The reason is checked in T20.
+Numbers (test): SVM 0.57 (95% range 0.44 to 0.72), age only 2.27, naive 3.37. Below 90% health: 0.72, 6.49, 8.37. Weak samples found: 330 of 345, with 25 false alarms.
+Limits: no test cell died very early, and all cells come from the same lab experiment.
+Next: T20, reasons and mistakes.
+
 ## 2026-12-27: T18 Compare and choose (end of Phase 4)
 Done: 13 models in one table. Final choice written in notes/results.md before opening the test cells.
 Decisions and why: SVM, because its error is tied with the lowest and it makes the fewest mistakes on weak batteries.
