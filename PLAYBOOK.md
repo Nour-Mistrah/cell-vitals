@@ -361,7 +361,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 2. Score the 25 test cells once, together with both baselines.
 3. Write the score and confidence interval, whatever they are.
 
-- [ ] **Done when:** the final number is in `notes/results.md` and nothing is retuned after it.
+- [x] **Done when:** the final number is in `notes/results.md` and nothing is retuned after it.
 
 #### T20: Reasons and mistakes (6 h)
 
