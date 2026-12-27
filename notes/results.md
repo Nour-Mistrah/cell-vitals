@@ -99,3 +99,47 @@ Adding one group at a time (ridge, strength 1, training folds):
 | + temperature | 1.16 |
 | + age | 0.90 |
 | + lab only | 0.90 |
+
+## KNN, decision tree and SVM
+
+Settings chosen in 5 folds of the training cells. Scores are on the 25 validation cells.
+
+| Model | Setting | MAE | 95% range | 95 and above | 90 to 95 | below 90 | RMSE | R2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| knn | 15 neighbours | 0.82 | 0.64 to 1.03 | 0.70 | 0.98 | 0.97 | 1.05 | 0.94 |
+| tree | depth 6 | 0.82 | 0.69 to 0.96 | 0.71 | 0.91 | 1.08 | 1.09 | 0.94 |
+| svr | C 10, gamma 0.01 | 0.68 | 0.50 to 0.87 | 0.62 | 0.68 | 0.89 | 0.81 | 0.97 |
+
+All settings tried (training folds):
+
+| Model | Setting | MAE |
+| --- | --- | --- |
+| knn | 5 neighbours | 0.88 |
+| knn | 15 neighbours | 0.86 |
+| knn | 50 neighbours | 0.88 |
+| tree | depth 3 | 1.26 |
+| tree | depth 4 | 1.01 |
+| tree | depth 5 | 0.89 |
+| tree | depth 6 | 0.83 |
+| tree | depth 7 | 0.80 |
+| tree | depth 8 | 0.79 |
+| svr | C 1, gamma 0.003 | 0.79 |
+| svr | C 1, gamma 0.01 | 0.69 |
+| svr | C 1, gamma 0.03 | 0.67 |
+| svr | C 10, gamma 0.003 | 0.68 |
+| svr | C 10, gamma 0.01 | 0.64 |
+| svr | C 10, gamma 0.03 | 0.67 |
+| svr | C 100, gamma 0.003 | 0.65 |
+| svr | C 100, gamma 0.01 | 0.67 |
+| svr | C 100, gamma 0.03 | 0.73 |
+
+Which features are needed (training folds, MAE):
+
+| Model | voltage | voltage + age | all 18 |
+| --- | --- | --- | --- |
+| ridge | 1.13 | 0.89 | 0.87 |
+| knn | 1.09 | 0.79 | 0.86 |
+| tree | 1.15 | 0.87 | 0.83 |
+| svr | 1.00 | 0.72 | 0.64 |
+
+The first levels of the tree are drawn in notes/tree.png.
