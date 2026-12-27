@@ -328,6 +328,9 @@ Weak or OK (health below 90%), 345 weak samples of 2128:
 SVM is better than age only on 25 of 25 cells.
 Best cell: b3c10, 0.16. Middle cell: 0.44. Worst cell: b2c24, 1.76.
 
+Accuracy and precision (SVM, test cells): average error with its sign -0.05, spread 0.75.
+60% of the answers are within 0.5 points, 87% within 1 point, 98% within 2 points. The largest single error is 5.6 points.
+
 Notes:
 - No model was trained or tuned on the test cells. All 124 cells were looked at in T6, before the split, and b1c43, used in the example charts, is a test cell.
 - No test cell died very early (the shortest lasted about 420 cycles), so early failures are not tested.
