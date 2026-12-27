@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-28: T20 Reasons and mistakes
+Done: SHAP, the 5 worst test cells explained in notes/errors.md, and shorter windows.
+Decisions and why: the final model stays as it is. For real homes, leave temperature out, because sensors are not reliable.
+What did not work: taking the middle of several readings made the average error worse, 0.61 and 0.75 against 0.57.
+Numbers: voltage moves the answer most (2.40 points), then age (1.26). A window of 0.4 Ah works almost as well as 0.55 Ah (0.65 against 0.63).
+Next: T21, cycles left until 80%.
+
 ## 2026-12-27: T19 Final test
 Done: the SVM chosen in T18 learned from 99 cells and was scored on the 25 test cells, once.
 Decisions and why: nothing is changed after this score. The model is saved in Drive as final_model.joblib.
