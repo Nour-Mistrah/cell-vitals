@@ -15,7 +15,7 @@ An older battery shows a lower voltage at the same charge used. This project tes
 - [x] First exploration
 - [x] Cleaning
 - [x] Baselines and features
-- [ ] Models and final test
+- [x] Models and final test
 - [ ] Check on real home batteries
 - [ ] App and report
 
