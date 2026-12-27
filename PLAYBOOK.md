@@ -351,7 +351,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 2. Choose the lowest validation MAE. If two are within 0.2 points, choose the simpler one.
 3. Commit the choice and the reason before touching the test cells.
 
-- [ ] **Done when:** the choice is on GitHub, dated before T19.
+- [x] **Done when:** the choice is on GitHub, dated before T19.
 
 ### Phase 5: Final test (Mar 22 to Apr 4, 16 h)
 
