@@ -41,3 +41,61 @@ Naive error in these folds: 3.49
 | 2. Shuffled health gives no skill | 3.54 shuffled, 3.49 naive, 0.71 with real health | yes |
 | 3. Nothing after 0.55 Ah is used | 452 samples of 5 cells built again without 79,335 later readings, biggest change 0.000000 | yes |
 | 4. No forbidden column | found: 0 | yes |
+
+## Linear models
+
+Settings chosen in 5 folds of the training cells. Scores are on the 25 validation cells.
+
+| Model | Setting | MAE | 95% range | 95 and above | 90 to 95 | below 90 | RMSE | R2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| linear | none | 0.87 | 0.71 to 1.05 | 0.67 | 0.89 | 1.40 | 1.03 | 0.95 |
+| ridge | strength 0.1 | 0.87 | 0.72 to 1.04 | 0.70 | 0.88 | 1.36 | 1.03 | 0.95 |
+| lasso | strength 0.001 | 0.90 | 0.75 to 1.07 | 0.80 | 0.87 | 1.24 | 1.05 | 0.94 |
+| elastic_net | strength 0.001, lasso share 0.8 | 0.93 | 0.77 to 1.09 | 0.85 | 0.88 | 1.23 | 1.08 | 0.94 |
+| linear_with_lab | none | 0.89 | 0.71 to 1.08 | 0.68 | 0.90 | 1.42 | 1.04 | 0.94 |
+| ridge_with_lab | strength 0.1 | 0.88 | 0.72 to 1.07 | 0.70 | 0.89 | 1.37 | 1.04 | 0.94 |
+| lasso_with_lab | strength 0.001 | 0.90 | 0.75 to 1.06 | 0.80 | 0.87 | 1.24 | 1.05 | 0.94 |
+| elastic_net_with_lab | strength 0.001, lasso share 0.8 | 0.92 | 0.77 to 1.08 | 0.85 | 0.87 | 1.22 | 1.08 | 0.94 |
+
+Errors in the training folds:
+
+| Model | MAE |
+| --- | --- |
+| linear | 0.87 |
+| ridge | 0.87 |
+| lasso | 0.90 |
+| elastic_net | 0.92 |
+| linear_with_lab | 0.87 |
+| ridge_with_lab | 0.87 |
+| lasso_with_lab | 0.90 |
+| elastic_net_with_lab | 0.92 |
+
+Lasso keeps 13 of 18 features. Weight = health points per one standard deviation of the feature.
+
+| Feature | Weight |
+| --- | --- |
+| v_04 | -8.84 |
+| d_v_03 | +7.12 |
+| v_05 | +5.46 |
+| d_v_01 | -4.45 |
+| v_02 | +4.13 |
+| v_slope | +4.06 |
+| d_v_slope | -2.66 |
+| v_01 | -1.71 |
+| cycle | -1.39 |
+| v_bend | +0.16 |
+| d_t_rise | +0.12 |
+| t_start | -0.11 |
+| t_rise | +0.07 |
+
+Dropped: v_mean, v_03, d_v_mean, d_v_05, t_end
+
+Adding one group at a time (ridge, strength 1, training folds):
+
+| Features | MAE |
+| --- | --- |
+| voltage | 1.13 |
+| + change | 1.15 |
+| + temperature | 1.16 |
+| + age | 0.90 |
+| + lab only | 0.90 |
