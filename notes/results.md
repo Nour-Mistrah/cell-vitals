@@ -274,3 +274,34 @@ All number models with the 90% limit (from the saved predictions):
 | cnn | 281 | 58 | 29 | 87 |
 | naive | 0 | 339 | 0 | 339 |
 | age_only | 112 | 227 | 114 | 341 |
+
+
+
+## All models compared
+
+Scores on the 25 validation cells. The last column compares each model with the best one, cell by cell.
+If its range includes 0, the difference may be only luck.
+
+| Model | MAE | 95 and above | 90 to 95 | below 90 | Weak or OK mistakes | Training seconds | Worse than the best by |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| lightgbm | 0.63 | 0.55 | 0.63 | 0.84 | 48 | 1.5 | best |
+| random_forest | 0.68 | 0.58 | 0.64 | 0.92 | 55 | 34.4 | 0.04 (-0.04 to 0.13) |
+| svr | 0.68 | 0.62 | 0.68 | 0.89 | 39 | 1.3 | 0.04 (-0.01 to 0.10) |
+| cnn_age | 0.74 | 0.59 | 0.69 | 1.04 | 49 | - | 0.11 (0.02 to 0.21) |
+| mlp | 0.81 | 0.63 | 0.79 | 1.10 | 49 | - | 0.18 (0.09 to 0.27) |
+| tree | 0.82 | 0.71 | 0.91 | 1.08 | 75 | 0.1 | 0.19 (0.10 to 0.28) |
+| knn | 0.82 | 0.70 | 0.98 | 0.97 | 45 | 0.0 | 0.19 (0.07 to 0.34) |
+| ridge | 0.87 | 0.70 | 0.88 | 1.36 | 60 | 0.1 | 0.24 (0.15 to 0.33) |
+| linear | 0.87 | 0.67 | 0.89 | 1.40 | 61 | 0.0 | 0.24 (0.15 to 0.34) |
+| lasso | 0.90 | 0.80 | 0.87 | 1.24 | 54 | 1.6 | 0.27 (0.18 to 0.35) |
+| elastic_net | 0.93 | 0.85 | 0.88 | 1.23 | 52 | 0.7 | 0.29 (0.20 to 0.38) |
+| cnn | 1.03 | 0.78 | 1.18 | 1.54 | 87 | - | 0.40 (0.19 to 0.61) |
+| age_only | 2.75 | 1.35 | 2.06 | 6.67 | 341 | - | 2.12 (1.72 to 2.59) |
+
+## Final choice, made before opening the test cells
+
+**SVM (SVR with C 10, gamma 0.01, epsilon 0.2) on all 18 features.**
+
+- Its error is tied with LightGBM, the lowest: 0.68 against 0.63, and the difference may be only luck.
+- It had the lowest error in the training folds (0.64) and makes the fewest weak or OK mistakes (39).
+- The rule in the playbook was to take the simplest model within 0.2 points, which would be the decision tree. We did not follow it, because the cell by cell comparison shows that the tree is really worse (by 0.10 to 0.28) and it makes 75 weak or OK mistakes.
