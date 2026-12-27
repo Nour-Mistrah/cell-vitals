@@ -10,6 +10,7 @@ An older battery shows a lower voltage at the same charge used. This project tes
 
 ## Status
 **Main result:** on 25 lab batteries the model had never seen, the average error is 0.57 health points (95% range 0.44 to 0.72), against 2.27 for a guess from age alone. 87% of the answers are within 1 point and 98% within 2 points. It finds 96% of the weak samples (health below 90%). Checking it on real home batteries comes next.
+
 **Second result:** when health reaches 90%, a random forest predicts how many cycles are left until 80% with a typical error of 8% (24 test batteries). Continuing the recent fall as a straight line is typically wrong by 85% and usually promises too much.
 
 - [x] Data collected and converted: 124 cells, 100,501 cycles
