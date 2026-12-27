@@ -1,0 +1,215 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyO98JUrldN/OMRVGBsaAPp5",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Nour-Mistrah/cell-vitals/blob/main/notebooks/06_leak_checks\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "YvieJcnkx3e6",
+        "outputId": "74c69b4d-d669-4cf7-9870-16ac83376185"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Mounted at /content/drive\n",
+            "Cloning into '/content/cell-vitals'...\n",
+            "remote: Enumerating objects: 194, done.\u001b[K\n",
+            "remote: Counting objects: 100% (194/194), done.\u001b[K\n",
+            "remote: Compressing objects: 100% (187/187), done.\u001b[K\n",
+            "remote: Total 194 (delta 95), reused 0 (delta 0), pack-reused 0 (from 0)\u001b[K\n",
+            "Receiving objects: 100% (194/194), 1.10 MiB | 4.72 MiB/s, done.\n",
+            "Resolving deltas: 100% (95/95), done.\n",
+            "/content/cell-vitals\n",
+            "baseline.py  clean.py\t features.py  metrics.py  split.py\n",
+            "checks.py    convert.py  __init__.py  samples.py\n",
+            "total 29M\n",
+            "-rw------- 1 root root 1.7M Dec 26 23:55 features_v1.parquet\n",
+            "-rw------- 1 root root 337K Dec 26 23:55 samples_v1.parquet\n",
+            "-rw------- 1 root root  27M Dec 26 23:55 windows_v1.parquet\n"
+          ]
+        }
+      ],
+      "source": [
+        "from google.colab import drive\n",
+        "drive.mount('/content/drive')\n",
+        "DRIVE = '/content/drive/MyDrive/battery-work'\n",
+        "\n",
+        "!mkdir -p /content/processed\n",
+        "!cp {DRIVE}/processed/*.parquet /content/processed/\n",
+        "!git clone https://github.com/Nour-Mistrah/cell-vitals.git /content/cell-vitals\n",
+        "%cd /content/cell-vitals\n",
+        "!ls src\n",
+        "!ls -lh /content/processed"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!python src/checks.py"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iA7SqeAGx7Fg",
+        "outputId": "df8aeaa5-53b9-4f3e-b071-81f6b596c942"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "training cells: 74\n",
+            "\n",
+            "## Leak checks, on the training cells (5 folds by cell)\n",
+            "\n",
+            "Naive error in these folds: 3.49\n",
+            "\n",
+            "| Feature alone | Group | MAE |\n",
+            "| --- | --- | --- |\n",
+            "| v_slope | voltage | 1.40 |\n",
+            "| d_v_slope | change | 1.53 |\n",
+            "| d_v_05 | change | 1.85 |\n",
+            "| d_v_03 | change | 1.98 |\n",
+            "| d_v_mean | change | 1.98 |\n",
+            "| v_05 | voltage | 2.05 |\n",
+            "| v_bend | voltage | 2.05 |\n",
+            "| v_04 | voltage | 2.16 |\n",
+            "| d_v_01 | change | 2.23 |\n",
+            "| v_mean | voltage | 2.27 |\n",
+            "| v_03 | voltage | 2.28 |\n",
+            "| cycle | age | 2.36 |\n",
+            "| v_02 | voltage | 2.41 |\n",
+            "| v_01 | voltage | 2.58 |\n",
+            "| lab_resistance | lab only | 3.08 |\n",
+            "| d_t_rise | change | 3.11 |\n",
+            "| t_end | temperature | 3.36 |\n",
+            "| t_start | temperature | 3.37 |\n",
+            "| t_rise | temperature | 3.37 |\n",
+            "\n",
+            "| Check | Result | Passed |\n",
+            "| --- | --- | --- |\n",
+            "| 1. No single feature is almost perfect | best alone: v_slope, 1.40 | yes |\n",
+            "| 2. Shuffled health gives no skill | 3.54 shuffled, 3.49 naive, 0.71 with real health | yes |\n",
+            "| 3. Nothing after 0.55 Ah is used | 452 samples of 5 cells built again without 79,335 later readings, biggest change 0.000000 | yes |\n",
+            "| 4. No forbidden column | found: 0 | yes |\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import files\n",
+        "files.download('notes/results.md')"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 17
+        },
+        "id": "2_0pj1FJx-Of",
+        "outputId": "6a1c55ef-ff10-416c-b890-3c33c5ae26c6"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.Javascript object>"
+            ],
+            "application/javascript": [
+              "\n",
+              "    async function download(id, filename, size) {\n",
+              "      if (!google.colab.kernel.accessAllowed) {\n",
+              "        return;\n",
+              "      }\n",
+              "      const div = document.createElement('div');\n",
+              "      const label = document.createElement('label');\n",
+              "      label.textContent = `Downloading \"${filename}\": `;\n",
+              "      div.appendChild(label);\n",
+              "      const progress = document.createElement('progress');\n",
+              "      progress.max = size;\n",
+              "      div.appendChild(progress);\n",
+              "      document.body.appendChild(div);\n",
+              "\n",
+              "      const buffers = [];\n",
+              "      let downloaded = 0;\n",
+              "\n",
+              "      const channel = await google.colab.kernel.comms.open(id);\n",
+              "      // Send a message to notify the kernel that we're ready.\n",
+              "      channel.send({})\n",
+              "\n",
+              "      for await (const message of channel.messages) {\n",
+              "        // Send a message to notify the kernel that we're ready.\n",
+              "        channel.send({})\n",
+              "        if (message.buffers) {\n",
+              "          for (const buffer of message.buffers) {\n",
+              "            buffers.push(buffer);\n",
+              "            downloaded += buffer.byteLength;\n",
+              "            progress.value = downloaded;\n",
+              "          }\n",
+              "        }\n",
+              "      }\n",
+              "      const blob = new Blob(buffers, {type: 'application/binary'});\n",
+              "      const a = document.createElement('a');\n",
+              "      a.href = window.URL.createObjectURL(blob);\n",
+              "      a.download = filename;\n",
+              "      div.appendChild(a);\n",
+              "      a.click();\n",
+              "      div.remove();\n",
+              "    }\n",
+              "  "
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.Javascript object>"
+            ],
+            "application/javascript": [
+              "download(\"download_9c7fa123-3f01-40b6-bb34-9605c9a9e535\", \"results.md\", 1473)"
+            ]
+          },
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}
