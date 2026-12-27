@@ -304,7 +304,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 2. Scale the features inside the pipeline, not before the split.
 3. List which features lasso keeps.
 
-- [ ] **Done when:** four scores are recorded, with and without the “lab only” group.
+- [x] **Done when:** four scores are recorded, with and without the “lab only” group.
 
 #### T14: KNN, decision tree and SVM (6 h)
 
