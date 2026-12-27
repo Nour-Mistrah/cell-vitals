@@ -456,6 +456,8 @@ Start only after Gate 7.
 1. Look for a history export in SmartESS, in the app and on its website.
 2. Save 7 days of your home battery’s voltage and current.
 3. Check whether the battery shows its own health or cycle count, and how often it gets close to empty.
+4. Agree on the limits with the seller: at what health should we warn, and at what health should a battery be replaced? Our lab model uses 90% and 80%.
+- Ask for readings from weak or returned batteries. The model never saw a battery below 80%, so a lower limit needs new data.
 
 - [ ] **Done when:** you know exactly what to ask him for and in what form.
 
