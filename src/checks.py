@@ -10,12 +10,12 @@ import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GroupKFold
 from sklearn.tree import DecisionTreeRegressor
+from common import write_section
 from features import GROUPS, describe
 from metrics import score
 
 IN = os.environ.get('IN_DIR', '/content/processed')
 CLEAN = os.environ.get('CLEAN_ZIP', '/content/drive/MyDrive/battery-work/interim/cells_clean_v1.zip')
-RESULTS = 'notes/results.md'
 
 WINDOW = 0.55
 TOO_GOOD = 0.5          # an error below this, in points, is suspicious
@@ -49,7 +49,7 @@ def fold_error(model, names, data, shuffle=False):
     return score(table, repeats=10)['MAE']
 
 
-text = '## Leak checks, on the training cells (5 folds by cell)\n\n'
+text = ''
 
 # 1. each feature alone
 naive = fold_error(None, ['cycle'], train)
@@ -104,10 +104,4 @@ text += f'| 2. Shuffled health gives no skill | {shuffled:.2f} shuffled, {naive:
 text += f'| 3. Nothing after {WINDOW} Ah is used | {compared} samples of {len(chosen)} cells built again without {deleted:,} later readings, biggest change {biggest:.6f} | {"yes" if ok3 else "NO"} |\n'
 text += f'| 4. No forbidden column | found: {len(found)} | {"yes" if ok4 else "NO"} |\n'
 
-# replace the old leak checks if this runs twice
-with open(RESULTS) as f:
-    before = f.read().split('## Leak checks')[0].rstrip()
-with open(RESULTS, 'w') as f:
-    f.write(before + '\n\n' + text)
-print()
-print(text)
+write_section('Leak checks, on the training cells (5 folds by cell)', text)

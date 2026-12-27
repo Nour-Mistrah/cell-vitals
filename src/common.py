@@ -59,11 +59,18 @@ HEADER += '| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n'
 
 
 def write_section(title, text):
-    # puts one section in results.md; replaces it if it is already there
+    # puts one section in results.md; if it is already there, only that section changes
     with open(RESULTS) as f:
-        parts = f.read().split('\n## ')
-    parts = [p.rstrip() for p in parts if not p.startswith(title + '\n')]
-    parts.append(title + '\n\n' + text.rstrip())
+        parts = f.read().rstrip().split('\n## ')
+    parts = [p.rstrip() for p in parts]
+    new = title + '\n\n' + text.rstrip()
+    found = False
+    for i in range(len(parts)):
+        if parts[i].startswith(title + '\n'):
+            parts[i] = new
+            found = True
+    if not found:
+        parts.append(new)
     with open(RESULTS, 'w') as f:
         f.write('\n\n## '.join(parts) + '\n')
     print()

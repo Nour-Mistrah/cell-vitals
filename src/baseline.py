@@ -7,11 +7,11 @@
 import os
 import pandas as pd
 from sklearn.linear_model import LinearRegression
+from common import write_section
 from metrics import score
 
 SAMPLES = os.environ.get('SAMPLES', '/content/processed/samples_v1.parquet')
 OUT = os.environ.get('OUT_DIR', '/content/outputs')
-RESULTS = 'notes/results.md'
 
 os.makedirs(OUT, exist_ok=True)
 samples = pd.read_parquet(SAMPLES)
@@ -35,10 +35,7 @@ predictions['age_only'] = line.predict(validation[['cycle']])
 print('age only starts at', round(line.intercept_, 2), 'and loses',
       round(-line.coef_[0] * 100, 2), 'points every 100 cycles')
 
-text = '# Results\n\n'
-text += 'All numbers are errors in health points (lower is better), except R2.\n\n'
-text += '## Baselines, on the 25 validation cells\n\n'
-text += '| Model | MAE | 95% range | 95 and above | 90 to 95 | below 90 | RMSE | R2 |\n'
+text = '| Model | MAE | 95% range | 95 and above | 90 to 95 | below 90 | RMSE | R2 |\n'
 text += '| --- | --- | --- | --- | --- | --- | --- | --- |\n'
 
 for name in predictions:
@@ -52,7 +49,4 @@ for name in predictions:
     text += f"| {r['MAE 95 and above']:.2f} | {r['MAE 90 to 95']:.2f} | {r['MAE below 90']:.2f} "
     text += f"| {r['RMSE']:.2f} | {r['R2']:.2f} |\n"
 
-with open(RESULTS, 'w') as f:
-    f.write(text)
-print()
-print(text)
+write_section('Baselines, on the 25 validation cells', text)
