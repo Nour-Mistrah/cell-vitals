@@ -1,5 +1,15 @@
 # Progress log
 
+## 2026-12-27: T15 Random forest and LightGBM
+Done: both models scored on validation with 5 seeds. Results in notes/results.md.
+Decisions and why: no winner yet. LightGBM, random forest and SVM are too close, so the choice waits for T18.
+What did not work: both have the most trouble with b2c1, the cell that died after about 140 cycles, and healthy cells above 98% are guessed a little too low.
+Numbers (validation MAE): LightGBM 0.63, random forest 0.68, SVM 0.68. Below 90% health: 0.84, 0.92, 0.89.
+Seeds: LightGBM 0.63 every time, random forest 0.67 to 0.68.
+Overfitting check (training cells, new cells): LightGBM 0.37 and 0.63, random forest 0.14 and 0.68.
+Features (LightGBM, training folds): voltage 1.04, voltage + age 0.74, all 18 features 0.67.
+Next: T16, small neural networks.
+
 ## 2026-12-27: T14 KNN, decision tree and SVM
 Done: three models scored on validation, and the tree drawn in notes/tree.png. Results in notes/results.md.
 Decisions and why: SVM (C 10, gamma 0.01) leads for now. Tree of depth 6, the smallest one within 0.05 of the best.

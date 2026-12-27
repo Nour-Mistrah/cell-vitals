@@ -323,7 +323,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 3. Take the number of trees from early stopping inside the folds, never from the validation cells.
 4. Repeat the best setting with 5 seeds.
 
-- [ ] **Done when:** scores and their spread over seeds are recorded.
+- [x] **Done when:** scores and their spread over seeds are recorded.
 
 #### T16: Small neural networks (7 h, first to cut)
 
