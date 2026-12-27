@@ -332,7 +332,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 3. For early stopping, set aside 10 of the 74 training cells.
 4. Colab, 5 hours of training at most.
 
-- [ ] **Done when:** one honest score each is recorded, even if they lose.
+- [x] **Done when:** one honest score each is recorded, even if they lose.
 
 #### T17: Weak or OK (4 h)
 

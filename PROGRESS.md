@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-27: T16 Small neural networks
+Done: MLP on the features, CNN on the curves, and CNN with age. Each trained with 5 seeds. Results in notes/results.md.
+Decisions and why: no neural network goes forward, because none beats the simpler models.
+What did not work: the CNN found nothing useful in the curves that the features miss. The MLP depends on luck, 0.65 to 0.81.
+Numbers (validation MAE, average of 5 seeds): MLP 0.71, CNN with age 0.77, CNN 0.98. LightGBM stays at 0.63.
+Next: T17, weak or OK.
+
 ## 2026-12-27: T15 Random forest and LightGBM
 Done: both models scored on validation with 5 seeds. Results in notes/results.md.
 Decisions and why: no winner yet. LightGBM, random forest and SVM are too close, so the choice waits for T18.
