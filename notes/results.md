@@ -365,3 +365,47 @@ Errors in 5 folds of the 99 learning cells, with the settings of the final model
 | 0.2 Ah | 18% | 0.77 | 1.05 | 1.01 |
 | 0.4 Ah | 36% | 0.65 | 0.87 | 0.91 |
 | 0.55 Ah | 50% | 0.63 | 0.87 | 0.89 |
+
+
+
+## Cycles left until 80%
+
+Error = average difference in cycles. Folds: 94 learning cells. Test: 24 test cells, scored once.
+Six cells are left out because the question could not be asked for them.
+Sign: above 0 means the model promises too many cycles.
+
+**Health measured in the lab, asked at 95%** (really left in test: 150 to 1090, middle 285)
+
+| Method | Folds | Test | Middle error in % | Sign |
+| --- | --- | --- | --- | --- |
+| average | 165 | 166 | 34% | -92 |
+| straight_line | 1053 | 1134 | 330% | +1134 |
+| elastic_net | 81 | 95 | 20% | +7 |
+| random_forest | 75 | 61 | 12% | +14 |
+
+**Health measured in the lab, asked at 90%** (really left in test: 60 to 420, middle 115)
+
+| Method | Folds | Test | Middle error in % | Sign |
+| --- | --- | --- | --- | --- |
+| average | 48 | 53 | 25% | -27 |
+| straight_line | 114 | 116 | 92% | +116 |
+| elastic_net | 25 | 23 | 10% | -7 |
+| random_forest | 24 | 13 | 8% | -2 |
+
+**Health estimated by our model, asked at 95%** (really left in test: 110 to 1320, middle 290)
+
+| Method | Folds | Test | Middle error in % | Sign |
+| --- | --- | --- | --- | --- |
+| average | 156 | 170 | 34% | -108 |
+| straight_line | 977 | 985 | 273% | +880 |
+| elastic_net | 89 | 105 | 21% | -11 |
+| random_forest | 84 | 88 | 19% | -11 |
+
+**Health estimated by our model, asked at 90%** (really left in test: 40 to 580, middle 105)
+
+| Method | Folds | Test | Middle error in % | Sign |
+| --- | --- | --- | --- | --- |
+| average | 47 | 57 | 22% | -34 |
+| straight_line | 110 | 108 | 85% | +83 |
+| elastic_net | 29 | 32 | 10% | -17 |
+| random_forest | 26 | 29 | 8% | -19 |
