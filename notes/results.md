@@ -335,3 +335,33 @@ Notes:
 - No model was trained or tuned on the test cells. All 124 cells were looked at in T6, before the split, and b1c43, used in the example charts, is a test cell.
 - No test cell died very early (the shortest lasted about 420 cycles), so early failures are not tested.
 - These are lab cells of one type, all discharged at the same rate.
+
+
+## Why it works and where it fails
+
+How far each group moves the answer, in health points (SHAP, 150 test samples): voltage 2.40, age 1.26, change 0.61, temperature 0.53.
+Top 5 features: v_slope 1.65, cycle 1.26, d_v_03 1.16, v_01 0.86, v_05 0.73.
+The 5 worst cells are explained in notes/errors.md.
+
+| Features | 99 learning cells (5 folds) | b2c24 |
+| --- | --- | --- |
+| With temperature | 0.64 | 1.76 |
+| Without temperature | 0.69 | 0.83 |
+
+Taking the middle value of the last readings (test cells, 10 cycles apart):
+
+| Readings | MAE | Within 1 point | Largest error |
+| --- | --- | --- | --- |
+| 1 | 0.57 | 87% | 5.6 |
+| 3 | 0.61 | 84% | 4.4 |
+| 5 | 0.75 | 76% | 5.9 |
+
+## Shorter windows
+
+Errors in 5 folds of the 99 learning cells, with the settings of the final model.
+
+| Window | Share of a new battery | MAE with age | Below 90 | MAE without age |
+| --- | --- | --- | --- | --- |
+| 0.2 Ah | 18% | 0.77 | 1.05 | 1.01 |
+| 0.4 Ah | 36% | 0.65 | 0.87 | 0.91 |
+| 0.55 Ah | 50% | 0.63 | 0.87 | 0.89 |
