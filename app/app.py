@@ -154,4 +154,64 @@ if state.page == PAGES[1]:
         + ([alt.Tooltip('truth', title='Measured (%)', format='.1f')] if truth else []))
     if truth:
         chart += base.mark_line(color=INK, strokeWidth=2.5).encode(x=x, y=alt.Y('truth:Q', scale=y))
-    chart += alt.Chart(pd.DataFrame({'y': [state.limit]})).mark_rule(color=WEAK,
+    chart += alt.Chart(pd.DataFrame({'y': [state.limit]})).mark_rule(color=WEAK, strokeDash=[6, 5], strokeWidth=2).encode(y='y:Q')
+    b.altair_chart(chart.properties(height=300, background='transparent').configure_view(stroke=None)
+                   .configure_axis(labelFont=FONT, titleFont=FONT, labelColor=INK, titleColor=INK, gridColor='#D5DFE1', labelFontSize=13, titleFontSize=13))
+    b.caption('Dots: the estimate. Band: the likely range. Dashed line: your warning limit.' + (' Black line: measured in the lab.' if truth else ''))
+
+elif state.page == PAGES[2]:
+    start = home.loc[home['quarter'] == home['quarter'].iloc[0], 'capacity'].median()
+    home['health'] = home['capacity'] / start * 100
+    middle = home.groupby('quarter').agg(time=('time', 'median'), health=('health', 'median'), size=('health', 'size')).reset_index()
+    middle = middle[middle['size'] >= 3]
+    loss = 100 - middle['health'].iloc[-1]
+    st.markdown(f'<div class="say">A real home battery lost {loss:.0f}% in six years</div><div class="sub">Measured from its normal '
+                'daily use, with no special test. The home is in Germany; the battery is lithium (LFP), 195 Ah.</div>', unsafe_allow_html=True)
+    x = alt.X('time:T', title=None, axis=alt.Axis(format='%Y', tickCount='year'))
+    y = alt.Y('health:Q', title='Health since 2016 (%)', scale=alt.Scale(domain=[84, 102], clamp=True))
+    chart = alt.Chart(home[home['health'] >= 84]).mark_circle(color='#9DB4B8', size=26, opacity=0.55).encode(x=x, y=y)
+    chart += alt.Chart(middle).mark_line(color='#0F766E', strokeWidth=3, point=alt.OverlayMarkDef(size=85, filled=True, color='#0F766E')).encode(
+        x=x, y=y, tooltip=[alt.Tooltip('quarter', title='Quarter'), alt.Tooltip('health', title='Health (%)', format='.1f'),
+                           alt.Tooltip('size', title='Measurements')])
+    st.altair_chart(chart.properties(height=340, background='transparent').configure_view(stroke=None)
+                    .configure_axis(labelFont=FONT, titleFont=FONT, labelColor=INK, titleColor=INK, gridColor='#D5DFE1', labelFontSize=13, titleFontSize=13))
+    st.caption(f'Grey: one full discharge. Green: the middle value of three months. {(home["health"] < 84).sum()} bad measurements below 84% are not shown.')
+    for column, big, small in zip(st.columns(3, gap='large'), ['1.4%', '2 of 3 homes', '2.2 points'], [
+            'average difference from real capacity tests (7 tests)', 'gave an answer. The third never gets nearly empty',
+            'average error of a first AI model on homes it had never seen (5 homes, an early result)']):
+        column.markdown(f'<div class="fact"><strong>{big}</strong><span>{small}</span></div>', unsafe_allow_html=True)
+    st.markdown('<br>', unsafe_allow_html=True)
+    st.markdown('#### What a battery needs before we can measure it')
+    st.markdown('- Voltage and current saved at least every 5 minutes, without long gaps\n- It sometimes goes from full to nearly empty within a day\n'
+                '- Its type, its capacity when new, and the number of cells\n\nIf one of these is missing, the right answer is "not enough data". '
+                'The estimates on the other two pages are for lab batteries only.')
+
+else:
+    a, b, c = st.columns([2.2, 1.4, .9], gap='large', vertical_alignment='bottom')
+    a.slider('Cycles used so far', 50, 1500, step=50, key='today')
+    b.slider('Warn me below (%)', 82, 95, key='limit')
+    play = c.button('Watch them age', width='stretch')
+    place = st.empty()
+    if play:
+        for today in range(50, 1101, 25):
+            place.markdown(rack(today)[0], unsafe_allow_html=True)
+            time.sleep(0.16)
+        state.after_play = 1100
+        st.rerun()
+    page, weak = rack(state.today)
+    place.markdown(page, unsafe_allow_html=True)
+    if len(weak):
+        rows = ''
+        for cell, r in weak.iterrows():
+            v = r['prediction']
+            low, high = fill(v - LIKELY), fill(v + LIKELY)
+            rows += f'<div class="row"><span>{cell}</span><strong>{max(v, 80):.0f}%</strong><div class="bar">'
+            rows += f'<i style="left:{low:.0f}%;width:{high - low:.0f}%;background:{color(v)}"></i><u style="left:{fill(v):.0f}%;background:{INK}"></u></div>'
+            rows += f'<em style="font-style:normal">{cycles(cell, r["cycle"])}</em></div>'
+        st.markdown('#### Check these first')
+        st.markdown(rows, unsafe_allow_html=True)
+        st.caption('The bar goes from 80 to 100% health. The mark is the estimate, and the coloured part is its likely range.')
+
+st.markdown('<div class="note"><b>Research data, not a safety check.</b> If a battery is hot, swollen, leaking or smells, '
+            'stop using it, keep away from it and call the installer.</div>', unsafe_allow_html=True)
+st.caption('Lab data: Severson et al., Nature Energy 2019. Home data: Figgener et al., Nature Energy 2024. Both CC BY 4.0.')
