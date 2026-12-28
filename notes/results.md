@@ -409,3 +409,22 @@ Sign: above 0 means the model promises too many cycles.
 | straight_line | 110 | 108 | 85% | +83 |
 | elastic_net | 29 | 32 | 10% | -17 |
 | random_forest | 26 | 29 | 8% | -19 |
+
+
+
+## Home battery 15 against the lab
+
+Home system 15: LFP, 195 Ah when new, 16 cells in series. 1211 complete days.
+
+| | Lab cells | Home battery |
+| --- | --- | --- |
+| Speed of discharge | 4.0 C, always the same | 0.05 C in the middle, 0.02 to 0.38 |
+| Time to use half the battery | 7 minutes | spread over 7 hours of use a day || Voltage of one cell in use | 3.07 to 3.49 V | 3.13 to 3.30 V |
+| Temperature | 29 to 36 °C | 20 to 32 °C |
+| Used each day or cycle | all of it | 75% in the middle |
+| Reaches full (over 3.45 V) | every cycle | 69% of days |
+| Gets nearly empty (under 3.00 V) | every cycle | 41% of days |
+| Both on the same day | every cycle | 23% of days |
+| Data recorded | all of it | 59% of the period |
+
+The limits for full and nearly empty are our own choice. The picture is in notes/home_vs_lab.png.
