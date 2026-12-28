@@ -414,7 +414,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 2. Report the error in points, and how many tests had no estimate at all.
 3. Write one page: which lab lessons carry over to homes, and which don’t.
 
-- [ ] **Done when:** `notes/homes.md` answers “would this work on the seller’s batteries, and what is missing?”
+- [x] **Done when:** `notes/homes.md` answers “would this work on the seller’s batteries, and what is missing?”
 
 ### Phase 7: App and report (Apr 26 to May 16, 24 h)
 
