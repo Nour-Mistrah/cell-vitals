@@ -1,9 +1,14 @@
 [theme]
 base = "light"
-primaryColor = "#0F766E"
-backgroundColor = "#F3F6F7"
-secondaryBackgroundColor = "#E3EAEC"
-textColor = "#10333A"
+primaryColor = "#0F5C63"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7F8"
+textColor = "#17252B"
+borderColor = "#DCE3E6"
+showWidgetBorder = true
+baseRadius = "6px"
+baseFontSize = 15
+dataframeHeaderBackgroundColor = "#F5F7F8"
 
 [client]
 toolbarMode = "minimal"
