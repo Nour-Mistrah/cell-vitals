@@ -15,12 +15,14 @@ An older battery shows a lower voltage at the same charge used. This project tes
 
 **Real homes:** the lab model cannot be used there, because homes run about 80 times slower. Counting charge from full to nearly empty works in 2 of 3 homes: 1.4% average error against 7 real capacity tests. The third home never gets nearly empty, so it gives no answer.
 
+**First machine learning on homes:** a model that learned from 4 homes estimates health in a 5th it has never seen, from half a discharge, with 2.24 points average error (age only: 2.80). Promising, but 5 homes are too few to be sure.
+
 - [x] Data collected and converted: 124 cells, 100,501 cycles
 - [x] First exploration
 - [x] Cleaning
 - [x] Baselines and features
 - [x] Models and final test
-- [ ] Check on real home batteries
+- [x] Check on real home batteries
 - [ ] App and report
 
 **First finding:** voltage at 0.3 Ah follows health closely in all three test batches (Spearman correlation 0.78, 0.93 and 0.83).
