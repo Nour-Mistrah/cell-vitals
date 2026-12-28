@@ -13,7 +13,7 @@ from sklearn.model_selection import GroupKFold, KFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
-from common import IN, MAIN, write_section
+from common import IN, MAIN, OUT, write_section
 
 warnings.filterwarnings('ignore')
 BACK = 50               # how far we look back, in cycles
@@ -89,6 +89,9 @@ for source, title in [('health', 'Health measured in the lab'), ('estimate', 'He
             for x, y in KFold(5, shuffle=True, random_state=42).split(a):
                 folds[y] = answer(name, a.iloc[x], a.iloc[y])
             error = answer(name, a, b) - b['left']
+                        if source == 'estimate' and name == 'random_forest':
+                saved = b[['cell', 'cycle', 'left']].assign(predicted=error + b['left'])
+                saved.to_parquet(f'{OUT}/cycles_left_{level}.parquet', index=False)     # for the app
             text += f"| {name} | {np.abs(folds - a['left']).mean():.0f} | {error.abs().mean():.0f} "
             text += f"| {(error.abs() / b['left']).median():.0%} | {error.mean():+.0f} |\n"
 write_section('Cycles left until 80%', text)
