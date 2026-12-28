@@ -472,3 +472,44 @@ Notes:
 - Recorded power is only about 83% of voltage x current, so the size in Ah may be off. The loss in % should not be affected.
 - The rule to skip pieces under 5 days was chosen after seeing that their values were exact fractions of the normal one.
 - The picture is in notes/home_capacity.png.
+
+
+
+## Home estimates against the real tests
+
+Both columns are the charge from full to the same "nearly empty" limit, in Ah.
+Estimate = middle value of normal use, up to 60 days before and after, without the test day.
+
+**Nearly empty = 3.10 V per cell**
+
+| Home | Test | Measured in the test | Estimate from normal use | Counts | Error |
+| --- | --- | --- | --- | --- | --- |
+| 15 | 2017-06-05 | no count | 173.8 | 16 | - |
+| 15 | 2018-03-05 | no count | 172.3 | 8 | - |
+| 15 | 2019-10-12 | 166.9 | 164.3 | 3 | -1.6% |
+| 15 | 2022-11-13 | 156.0 | 157.1 | 44 | +0.7% |
+| 17 | 2019-05-03 | 141.6 | 140.5 | 40 | -0.8% |
+| 17 | 2020-06-27 | 141.2 | 138.9 | 37 | -1.7% |
+| 17 | 2021-09-25 | 136.4 | 136.0 | 27 | -0.3% |
+| 17 | 2022-03-13 | 148.2 | 145.1 | 20 | -2.1% |
+| 19 | 2018-02-20 | no count | too few | 0 | - |
+| 19 | 2019-05-09 | no count | too few | 0 | - |
+
+Compared: 6 of 10 tests. Average error 1.2%, largest 2.1%.
+
+**Nearly empty = 3.15 V per cell**
+
+| Home | Test | Measured in the test | Estimate from normal use | Counts | Error |
+| --- | --- | --- | --- | --- | --- |
+| 15 | 2017-06-05 | 167.8 | 169.3 | 50 | +0.9% |
+| 15 | 2018-03-05 | no count | 166.3 | 12 | - |
+| 15 | 2019-10-12 | 161.0 | 161.1 | 9 | +0.1% |
+| 15 | 2022-11-13 | 148.5 | 152.7 | 46 | +2.8% |
+| 17 | 2019-05-03 | 138.3 | 137.3 | 40 | -0.7% |
+| 17 | 2020-06-27 | 139.2 | 136.0 | 37 | -2.3% |
+| 17 | 2021-09-25 | 133.3 | 132.9 | 27 | -0.3% |
+| 17 | 2022-03-13 | 144.9 | 141.4 | 20 | -2.4% |
+| 19 | 2018-02-20 | no count | too few | 0 | - |
+| 19 | 2019-05-09 | no count | too few | 0 | - |
+
+Compared: 7 of 10 tests. Average error 1.4%, largest 2.8%.
