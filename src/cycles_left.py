@@ -89,7 +89,7 @@ for source, title in [('health', 'Health measured in the lab'), ('estimate', 'He
             for x, y in KFold(5, shuffle=True, random_state=42).split(a):
                 folds[y] = answer(name, a.iloc[x], a.iloc[y])
             error = answer(name, a, b) - b['left']
-                        if source == 'estimate' and name == 'random_forest':
+            if source == 'estimate' and name == 'random_forest':
                 saved = b[['cell', 'cycle', 'left']].assign(predicted=error + b['left'])
                 saved.to_parquet(f'{OUT}/cycles_left_{level}.parquet', index=False)     # for the app
             text += f"| {name} | {np.abs(folds - a['left']).mean():.0f} | {error.abs().mean():.0f} "
