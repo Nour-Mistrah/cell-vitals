@@ -23,7 +23,7 @@ Learn on the MIT/Stanford cells, then test the idea on the Aachen homes.
 
 |  | MIT/Stanford (main) | [RWTH Aachen homes](https://zenodo.org/records/12091223) (reality check) |
 | --- | --- | --- |
-| What | 124 small LFP cells tested in a lab | 21 home solar systems in Germany, 7 of them LFP |
+| What | 124 small LFP cells tested in a lab | 21 home solar systems in Germany, 8 of them LFP |
 | Size of one battery | 1.1 Ah cell | A full home system |
 | Life | 150 to 2,300 cycles, until 80% capacity | Up to 8 years of use |
 | The true answer | Capacity at every cycle | 60 capacity tests done on site |
@@ -388,7 +388,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 
 #### T22: Open one Aachen LFP system (8 h)
 
-1. Download `Metadata_and_Code.zip` into Colab and find which 7 systems are LFP and where the capacity tests are.
+1. Download `Metadata_and_Code.zip` into Colab and find which 8 systems are LFP and where the capacity tests are.
 2. Download one LFP system into `/content`, about 1 GB.
 3. Reduce it from every second to every minute and save only the reduced file to Drive.
 4. Plot one day and one year. Compare one home discharge with one lab discharge: duration, voltage range, temperature.
