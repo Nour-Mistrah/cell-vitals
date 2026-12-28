@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-28: T22 Open one home battery system
+Done: home system 15 reduced from seconds to minutes (2,020,163 minutes) and compared with the lab cells.
+Decisions and why: system 15, because it is LFP and has 4 capacity tests over more than 5 years.
+What did not work: the lab model cannot be used here, because the home battery runs about 80 times slower. 41% of the period is not recorded.
+Numbers: full and nearly empty on the same day only on 23% of the complete days.
+Next: T23, estimate capacity by counting charge.
+
 ## 2026-12-28: T21 Cycles left until 80% (end of Phase 5)
 Done: four methods compared at two moments, 95% and 90% health, with lab health and with estimated health.
 Decisions and why: random forest, because it has the lowest error in the folds at both moments.
