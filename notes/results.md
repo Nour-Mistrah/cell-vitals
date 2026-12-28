@@ -429,3 +429,46 @@ Home system 15: LFP, 195 Ah when new, 16 cells in series. 1211 complete days.
 | Data recorded | all of it | 59% of the period |
 
 The limits for full and nearly empty are our own choice. The picture is in notes/home_vs_lab.png.
+
+
+## Capacity of home battery 15
+
+Charge counted from full (over 3.45 V, almost no current) to nearly empty (under 3.10 V without load).
+384 times found, 337 used: the others are in short pieces of recording (under 5 days).
+19 of 26 quarters have at least 3 measurements.
+
+| Quarter | Measurements | Capacity (Ah, middle) | Half of them between | Compared with the first |
+| --- | --- | --- | --- | --- |
+| 2016Q3 | 14 | 176.8 | 176.6 and 177.4 | 100% |
+| 2016Q4 | 11 | 175.5 | 174.9 and 176.7 | 99% |
+| 2017Q1 | 12 | 175.5 | 174.0 and 175.9 | 99% |
+| 2017Q2 | 16 | 173.6 | 172.4 and 174.6 | 98% |
+| 2017Q3 | 8 | 173.3 | 172.7 and 173.7 | 98% |
+| 2017Q4 | 4 | 173.4 | 172.9 and 173.7 | 98% |
+| 2018Q1 | 5 | 172.3 | 172.3 and 172.4 | 97% |
+| 2018Q2 | 3 | 172.0 | 171.5 and 172.2 | 97% |
+| 2019Q2 | 6 | 167.6 | 166.9 and 167.9 | 95% |
+| 2019Q4 | 4 | 165.3 | 164.0 and 166.5 | 93% |
+| 2020Q1 | 7 | 163.6 | 163.6 and 164.6 | 93% |
+| 2020Q2 | 25 | 163.6 | 162.5 and 164.3 | 92% |
+| 2020Q3 | 41 | 162.4 | 161.7 and 163.6 | 92% |
+| 2021Q3 | 8 | 160.2 | 158.8 and 160.7 | 91% |
+| 2021Q4 | 23 | 160.7 | 159.4 and 161.4 | 91% |
+| 2022Q1 | 36 | 159.6 | 158.6 and 160.3 | 90% |
+| 2022Q2 | 35 | 157.7 | 156.3 and 159.1 | 89% |
+| 2022Q3 | 42 | 156.1 | 155.1 and 157.0 | 88% |
+| 2022Q4 | 35 | 157.1 | 156.3 and 157.5 | 89% |
+
+The same with other limits for nearly empty (first and last year):
+
+| Limit | First year (Ah) | Last year (Ah) | Loss |
+| --- | --- | --- | --- |
+| 3.05 V | 179.3 | 160.2 | 11% |
+| 3.10 V | 176.8 | 157.4 | 11% |
+| 3.15 V | 171.6 | 152.9 | 11% |
+
+Notes:
+- 100% means summer 2016, when recording started. The battery was already about one year old.
+- Recorded power is only about 83% of voltage x current, so the size in Ah may be off. The loss in % should not be affected.
+- The rule to skip pieces under 5 days was chosen after seeing that their values were exact fractions of the normal one.
+- The picture is in notes/home_capacity.png.
