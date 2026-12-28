@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-28: T23 Estimate capacity by counting charge
+Done: capacity curve of home battery 15 from normal use, 337 measurements over more than 6 years.
+Decisions and why: count from full to nearly empty, and take the middle value of 3 months, because single counts can be wrong.
+What did not work: short pieces of recording between gaps, their values are 1/5, 2/5 or 4/5 of the normal one. They are left out.
+Numbers: 176.8 Ah in summer 2016, 157.1 Ah at the end of 2022, a loss of 11%. The loss is the same with three different limits for nearly empty.
+Next: T24, compare with the real capacity tests.
+
 ## 2026-12-28: T22 Open one home battery system
 Done: home system 15 reduced from seconds to minutes (2,020,163 minutes) and compared with the lab cells.
 Decisions and why: system 15, because it is LFP and has 4 capacity tests over more than 5 years.
