@@ -28,3 +28,8 @@
 3. Batteries that sometimes reach full and nearly empty. If they never do, one full discharge every few months.
 4. At least one real capacity test for a few batteries, to check our estimates.
 5. A note of every repair or replaced part.
+
+
+## A first machine learning model on homes
+Our charge counting gives the true answers, and a model learns from them. In a home it never saw, from half a discharge, it is off by 2.24 points on average (age only: 2.80, naive: 3.55, 5 homes).
+It fails on weak batteries, because only one home fell near 80%. **What would help most: many batteries of different ages, especially weak ones.**
