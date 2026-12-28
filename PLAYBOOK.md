@@ -404,7 +404,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 3. Take the median per 3 months and draw it over the years.
 4. Repeat for the other LFP systems if one works.
 
-- [ ] **Done when:** at least one system has a capacity curve over time.
+- [x] **Done when:** at least one system has a capacity curve over time.
 
 **If stuck:** if the battery never reaches empty, write down how often that happens. It decides what the seller’s data must contain.
 
