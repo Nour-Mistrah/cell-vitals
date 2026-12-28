@@ -513,3 +513,30 @@ Compared: 6 of 10 tests. Average error 1.2%, largest 2.1%.
 | 19 | 2019-05-09 | no count | too few | 0 | - |
 
 Compared: 7 of 10 tests. Average error 1.4%, largest 2.8%.
+
+
+## Machine learning on real homes
+
+Health = charge from full to nearly empty, in % of the capacity when new.
+Each home is answered by a model that never saw it. The kind of model is chosen with the other 4 homes only.
+
+**The model sees half a discharge.** Errors in points:
+
+| Unseen home | Discharges | Usual health | Naive | Age only | Our model | Chosen |
+| --- | --- | --- | --- | --- | --- | --- |
+| 14 | 292 | 89% | 1.64 | 1.06 | 1.28 | ridge + age |
+| 15 | 336 | 82% | 6.65 | 4.78 | 4.10 | svr |
+| 16 | 304 | 90% | 1.65 | 1.50 | 0.93 | ridge + age |
+| 17 | 321 | 88% | 2.12 | 3.58 | 2.42 | ridge + age |
+| 18 | 13 | 93% | 5.67 | 3.07 | 2.47 | ridge + age |
+
+**How much must it see?** Average over the 5 homes:
+
+| Seen (% of a new battery) | Naive | Age only | Our model |
+| --- | --- | --- | --- |
+| 30% | 3.55 | 2.80 | 1.93 |
+| 50% | 3.55 | 2.80 | 2.24 |
+| 70% | 3.52 | 2.77 | 1.68 |
+
+An early sign, not a finished product: 5 homes are too few, and other models were tried on the same homes before this test.
+Homes 19, 20 and 21 almost never get nearly empty, so they give no true answers to learn from.
