@@ -76,3 +76,14 @@ features_v1.parquet, made by src/features.py: 9,846 rows, one per sample.
 | Change | the same cell compared with its own cycle 10 (names start with d_) |
 | Age | cycle |
 | Lab only | lab_resistance, 1 value missing |
+
+
+## Real home batteries (RWTH Aachen)
+Figgener et al., Nature Energy (2024), data: https://zenodo.org/records/12091223, licence CC BY 4.0.
+21 homes in Germany, 8 of them LFP (systems 14 to 21), one reading every second.
+We use system 15: 195 Ah when new, 16 cells in series, July 2016 to December 2022, with 59% of the period recorded.
+Current above 0 = charging. The capacity test file gives only the dates; the results must be worked out from the readings.
+
+| File in Google Drive | Content |
+| --- | --- |
+| processed/home_15.parquet | One row per minute: voltage, current, battery and room temperature |
