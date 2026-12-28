@@ -9,9 +9,11 @@ A lithium battery slowly holds less charge. Its owner often notices late, when i
 An older battery shows a lower voltage at the same charge used. This project tests whether a model can estimate health (capacity now / original capacity) from only the first half of one discharge.
 
 ## Status
-**Main result:** on 25 lab batteries the model had never seen, the average error is 0.57 health points (95% range 0.44 to 0.72), against 2.27 for a guess from age alone. 87% of the answers are within 1 point and 98% within 2 points. It finds 96% of the weak samples (health below 90%). Checking it on real home batteries comes next.
+**Main result:** on 25 lab batteries the model had never seen, the average error is 0.57 health points (95% range 0.44 to 0.72), against 2.27 for a guess from age alone. 87% of the answers are within 1 point and 98% within 2 points. It finds 96% of the weak samples (health below 90%). 
 
 **Second result:** when health reaches 90%, a random forest predicts how many cycles are left until 80% with a typical error of 8% (24 test batteries). Continuing the recent fall as a straight line is typically wrong by 85% and usually promises too much.
+
+**Real homes:** the lab model cannot be used there, because homes run about 80 times slower. Counting charge from full to nearly empty works in 2 of 3 homes: 1.4% average error against 7 real capacity tests. The third home never gets nearly empty, so it gives no answer.
 
 - [x] Data collected and converted: 124 cells, 100,501 cycles
 - [x] First exploration
