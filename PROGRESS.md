@@ -5,6 +5,7 @@ Done: estimates from normal use compared with 10 capacity tests in 3 homes. The 
 Decisions and why: the same limits for every home, nothing tuned to the tests.
 What did not work: home 19 never gets nearly empty, so it has no estimate. 3 of 10 tests have no answer.
 Numbers: average error 1.4% on 7 tests, largest 2.8%.
+Extra: first machine learning on 5 homes, tested on a home it never saw. 2.24 points from half a discharge, against 2.80 for age only. It fails on weak batteries.
 Gate 6: passed. Estimates are compared with the capacity tests.
 Next: T25, the app.
 
