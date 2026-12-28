@@ -393,7 +393,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 3. Reduce it from every second to every minute and save only the reduced file to Drive.
 4. Plot one day and one year. Compare one home discharge with one lab discharge: duration, voltage range, temperature.
 
-- [ ] **Done when:** you have a table of lab against home differences.
+- [x] **Done when:** you have a table of lab against home differences.
 
 #### T23: Estimate capacity by counting charge (10 h)
 
