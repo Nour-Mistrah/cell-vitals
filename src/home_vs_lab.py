@@ -23,7 +23,8 @@ home['rate'] = home['current'].abs() / NEW              # 1 = empties a new batt
 home['out'] = -home['current'].clip(upper=0) / 60       # Ah taken out in this minute
 lab = pd.read_parquet(f'{IN}/windows_v1.parquet')
 lab_rate = lab['current'].abs().median()
-lab_end = lab.groupby(['cell', 'cycle']).tail(1)
+lab_time = lab.groupby(['cell', 'cycle'])['time'].agg(['min', 'max'])      # minutes, from the start of the cycle
+lab_minutes = (lab_time['max'] - lab_time['min']).median()
 
 # whole days only
 days = home.resample('1D').agg({'out': 'sum', 'cell_voltage': ['max', 'min'], 'voltage': 'size'})
