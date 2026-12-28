@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-12-28: T24 Compare with the real tests (end of Phase 6)
+Done: estimates from normal use compared with 10 capacity tests in 3 homes. The answer for the seller is in notes/homes.md.
+Decisions and why: the same limits for every home, nothing tuned to the tests.
+What did not work: home 19 never gets nearly empty, so it has no estimate. 3 of 10 tests have no answer.
+Numbers: average error 1.4% on 7 tests, largest 2.8%.
+Gate 6: passed. Estimates are compared with the capacity tests.
+Next: T25, the app.
+
 ## 2026-12-28: T23 Estimate capacity by counting charge
 Done: capacity curve of home battery 15 from normal use, 337 measurements over more than 6 years.
 Decisions and why: count from full to nearly empty, and take the middle value of 3 months, because single counts can be wrong.
