@@ -540,3 +540,35 @@ Each home is answered by a model that never saw it. The kind of model is chosen 
 
 An early sign, not a finished product: 5 homes are too few, and other models were tried on the same homes before this test.
 Homes 19, 20 and 21 almost never get nearly empty, so they give no true answers to learn from.
+
+
+
+## How often must a home battery be read?
+
+Home 15 again, with fewer readings. A separate check on home_15.parquet; its script is not in the repo.
+
+| Readings | Counts used | Loss | Average difference from every minute |
+| --- | --- | --- | --- |
+| Every minute | 337 | 11.2% | - |
+| Average of 5 minutes | 290 | 10.6% | 0.7% |
+| One reading every 5 minutes | 270 | 10.5% | 1.1% |
+| Average of 15 minutes | 183 | 10.8% | 1.2% |
+| One reading every 15 minutes | 142 | 9.9% | 2.8% |
+
+
+## Numbers shown in the app and on the seller page
+
+The 25 test cells after 450 cycles, weakest first. 24 are still in use, and their average estimated health is 92.7%.
+All 7 cells that were really below 90% are marked Check, with no false alarm. 15 more are healthy, and b2c46 has ended.
+
+| Cell | Status | Estimated | Measured |
+| --- | --- | --- | --- |
+| b2c27 | Check | 82% | 83% |
+| b2c11 | Check | 84% | 84% |
+| b2c24 | Check | 84% | 87% |
+| b2c14 | Check | 86% | 86% |
+| b2c22 | Check | 88% | 89% |
+| b2c23 | Check | 88% | 89% |
+| b2c31 | Check | 89% | 87% |
+| b3c21 | Ageing | 92% | 91% |
+| b1c38 | Ageing | 94% | 94% |
