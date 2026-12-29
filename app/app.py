@@ -75,10 +75,11 @@ def limit_line():
 
 # ---------- page 1: all batteries ----------
 def overview():
-    title('Fleet overview', 'Estimated health of 25 lithium test batteries that the model never saw in training.')
+    title('All batteries', 'Demo with recorded data from 25 laboratory batteries. With real batteries, this page would show their health today.')
     with st.container(key='bar'):
         a, b = st.columns([2, 1], gap='large')
-        a.slider('Cycles used so far', 50, 1500, step=50, key='today')
+        a.slider('Show the batteries after this many cycles', 50, 1500, step=50, key='today',
+                 help='One cycle is one full charge and one full discharge. The lab recorded the whole life of each battery.')
         b.slider('Warning limit (% health)', 82, 95, key='limit')
 
     rows = []
@@ -246,7 +247,7 @@ def model():
                 '- **Limits:** it works for this type of cell in laboratory conditions. Home batteries need their own method, shown on the Home batteries page.')
 
 
-pages = [st.Page(overview, title='Fleet overview', icon=':material/grid_view:', default=True),
+pages = [st.Page(overview, title='All batteries', icon=':material/grid_view:', default=True),
          st.Page(battery, title='Battery report', icon=':material/battery_horiz_075:'),
          st.Page(homes, title='Home batteries', icon=':material/home:'),
          st.Page(model, title='Model performance', icon=':material/monitoring:')]
