@@ -572,3 +572,26 @@ All 7 cells that were really below 90% are marked Check, with no false alarm. 15
 | b2c31 | Check | 89% | 87% |
 | b3c21 | Ageing | 92% | 91% |
 | b1c38 | Ageing | 94% | 94% |
+
+
+
+
+## Our own home battery, September 2026
+
+Exported from dessmonitor.com: 8,703 readings from August 31 to September 30, 2026, one about every 5 minutes. The file is in Drive, not in the repo.
+Lithium, charged up to 57.6 V, which fits 16 cells. The label is not checked yet.
+
+| | Value |
+| --- | --- |
+| Dates on which it was full (55.2 V or more) | 25 of 31 |
+| Lowest charge, by the battery's own percentage | 27% |
+| Lowest voltage | 52.0 V, never nearly empty (49.6 V) |
+| Size, from full to the lowest point of 24 nights | 264 Ah in the middle |
+| Size, from 28 nights | 278 Ah in the middle |
+| Charge out compared with charge in, between two full moments | 93% |
+| Gaps over 1 hour | 3 (2, 9 and 24 hours) |
+
+Notes:
+- The size uses the battery's own percentage, so it is not an independent measure of health.
+- 93% is low for lithium, so the discharge current probably reads a little low. It is saved in whole amps.
+- A separate check. Its script is not in the repo.
