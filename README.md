@@ -4,6 +4,8 @@ Estimating lithium battery health from part of a single discharge.
 
 ![The app: 25 test batteries, weakest first](notes/app.png)
 
+**[Open the live app] https://cell-vitals.streamlit.app/**
+
 ## The problem
 A lithium battery slowly holds less charge. Its owner often notices late, when it already runs out too early. Measuring its health properly means a full discharge, which home batteries rarely do.
 
