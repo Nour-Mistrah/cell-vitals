@@ -459,7 +459,7 @@ Start only after Gate 7.
 4. Agree on the limits with the seller: at what health should we warn, and at what health should a battery be replaced? Our lab model uses 90% and 80%.
 - Ask for readings from weak or returned batteries. The model never saw a battery below 80%, so a lower limit needs new data.
 
-- [ ] **Done when:** you know exactly what to ask him for and in what form.
+- [x] **Done when:** you know exactly what to ask him for and in what form.
 
 #### T29: Show him and ask (4 h)
 
