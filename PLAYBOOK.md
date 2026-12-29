@@ -473,7 +473,7 @@ Start only after Gate 7.
 #### T30: First look at his data (16 h)
 
 1. Run his files through your conversion and cleaning.
-2. Apply the charge-counting method from T23. Don’t show him health scores yet.
+2. Apply the charge-counting method from T23. Check it against a measured capacity before giving any health number.
 3. Decide what is possible: counting only, or training on his data later.
 4. Write version 1.0 of this playbook for his data.
 
