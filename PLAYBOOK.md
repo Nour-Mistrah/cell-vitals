@@ -66,7 +66,7 @@ Each phase ends with a gate. If a gate fails, use the fallback instead of pushin
 | 5 Test | One honest final number, with reasons | Test score is computed once and written down | Report it as it is and explain why |
 | 6 Real homes | Health estimates for Aachen LFP systems | Estimates compared with their capacity tests | Report what blocks it; this is a finding too |
 | 7 Product | App, report, public repo | A friend can run the app from the README | Cut the app to one page |
-| 8 Seller | His first five batteries examined | He agrees to share data | The project is already complete without him |
+| 8 Seller | His data examined | He agrees to share data | The project is already complete without him |
 
 ## 4. Big picture: from raw readings to a health number
 
@@ -437,7 +437,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 3. Cite both datasets and papers and state their licences.
 4. Test the instructions in a fresh folder.
 
-- [ ] **Done when:** the repo runs from the README alone.
+- [x] **Done when:** the repo runs from the README alone.
 
 #### T27: Update the seller demo (4 h)
 
@@ -445,7 +445,7 @@ For every model: choose its settings with 5-fold cross-validation by cell inside
 2. Remove the lead-acid batteries; he sells lithium only.
 3. Say clearly which results come from the lab and which from real homes.
 
-- [ ] **Done when:** every number on the page can be traced to `notes/results.md`.
+- [x] **Done when:** every number on the page can be traced to `notes/results.md`.
 
 ### Phase 8: The seller (May 17 to Jun 6, 24 h)
 
@@ -465,12 +465,12 @@ Start only after Gate 7.
 
 1. Show the app and the real-home result, including what didn’t work.
 2. Ask which lithium brands he sells, how he learns about problems, and what would save him time.
-3. Ask for five batteries: brand, capacity, install date, one month of readings, and one measured capacity each if his technician can do it.
+3. Ask for all the data he can share, using the table on the seller page: voltage and current first, then battery details, old readings, voltage of each cell, temperature, measured capacity, repairs and failures.
 4. Agree the terms: codes instead of names, his customers’ permission, and he can stop at any time.
 
 - [ ] **Done when:** he says yes or no, and you have written down his answers.
 
-#### T30: First five batteries (16 h)
+#### T30: First look at his data (16 h)
 
 1. Run his files through your conversion and cleaning.
 2. Apply the charge-counting method from T23. Don’t show him health scores yet.
