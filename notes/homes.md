@@ -23,7 +23,7 @@
 - We measure the loss since the recording started, not since the battery was new.
 
 ## What we need from the seller
-1. Voltage and current of the battery, at least once a minute, without long gaps.
+1. Voltage and current of the battery, at least every 5 minutes (averages are better than single readings), without long gaps.
 2. Battery type, capacity when new, number of cells in series, and the installation date.
 3. Batteries that sometimes reach full and nearly empty. If they never do, one full discharge every few months.
 4. At least one real capacity test for a few batteries, to check our estimates.
