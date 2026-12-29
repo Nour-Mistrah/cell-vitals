@@ -1,5 +1,24 @@
 # Progress log
 
+## 2026-12-29: T27 Seller page
+Done: the simulated numbers and the lead-acid batteries are replaced by real test results. A table shows what each piece of his data makes possible.
+Decisions and why: lab and home results are in separate sections, because the lab model does not work in homes. The page also says what the tool cannot do.
+What did not work: the first page used simulated results, which prove nothing about real batteries.
+Next: Gate 7, then T28.
+
+## 2026-12-29: T26 README and report
+Done: new README, and a report in notes/report.md. The app was started from a fresh copy of the repo.
+Decisions and why: the report says that the authors of the home data already published a similar capacity method.
+What did not work: the full research was not run again from zero, only the app.
+Numbers: averages of 5 minutes are enough for charge counting, 10.6% loss instead of 11.2%.
+Next: T27, seller page.
+
+## 2026-12-29: T25 Streamlit app
+Done: four pages: all batteries, one battery, real homes, and model performance. It uses only saved results.
+Decisions and why: a table and a details panel, because the app is for daily work. The warning limit is a slider, because it must be agreed with the seller.
+What did not work: the first version was too basic and the second looked like a game, so it was designed again.
+Next: T26, README and report.
+
 ## 2026-12-28: T24 Compare with the real tests (end of Phase 6)
 Done: estimates from normal use compared with 10 capacity tests in 3 homes. The answer for the seller is in notes/homes.md.
 Decisions and why: the same limits for every home, nothing tuned to the tests.
