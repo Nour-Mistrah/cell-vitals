@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-12-29: T28 Check your own inverter first
+Done: one month of our own battery's readings exported from dessmonitor.com and examined. What to ask the seller is in notes/homes.md.
+Decisions and why: ask for heavily used batteries first, because a battery that never gets nearly empty gives no answer.
+What did not work: our battery never got nearly empty in September, so its health is not measured yet. The brand and Ah are not in SmartESS.
+Numbers: 8,703 readings, lowest charge 27%, size about 264 to 278 Ah by the battery's own percentage.
+Still open: the label of our battery, and the warning limits. Both are questions for the seller in T29.
+Next: T29, show him and ask.
+
 ## 2026-12-29: T27 Seller page
 Done: the simulated numbers and the lead-acid batteries are replaced by real test results. A table shows what each piece of his data makes possible.
 Decisions and why: lab and home results are in separate sections, because the lab model does not work in homes. The page also says what the tool cannot do.
