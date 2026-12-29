@@ -33,3 +33,17 @@
 ## A first machine learning model on homes
 Our charge counting gives the true answers, and a model learns from them. In a home it never saw, from half a discharge, it is off by 2.24 points on average (age only: 2.80, naive: 3.55, 5 homes).
 It fails on weak batteries, because only one home fell near 80%. **What would help most: many batteries of different ages, especially weak ones.**
+
+
+
+## What our own inverter showed
+- SmartESS saves what charge counting needs: battery voltage, charging current and discharge current, about every 5 minutes.
+- It does not save the voltage of each cell, the battery's temperature, its health or its number of cycles. These can only come from the battery itself.
+- Our battery got full on most days of September, but never nearly empty. So its health could not be measured yet.
+
+## What to ask the seller for, and in what form
+1. **The readings:** on dessmonitor.com, open the device, then Details, then export. One file per month, from the first month until today. This works only for customers who use SmartESS.
+2. **The battery's details:** brand, capacity in Ah, number of cells and install date. They are not in the export.
+3. **Which batteries first:** the ones used heavily, that sometimes go below about 15%, and the weak or returned ones.
+4. **If the battery has its own app or screen:** the voltage of each cell, the health and the number of cycles.
+5. **Privacy:** each customer must agree. The file and its name contain serial numbers, so every battery gets a code before the file is shared.
